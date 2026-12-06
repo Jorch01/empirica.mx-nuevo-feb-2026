@@ -240,7 +240,7 @@
 
         .influ-hero-left h1 {
             font-family: var(--font-serif);
-            font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+            font-size: clamp(2rem, 3.2vw, 3.1rem);
             color: white;
             line-height: 1.1;
             margin-bottom: 1.2rem;
@@ -885,8 +885,13 @@
             }
         }
 
+        /* Pantallas medianas (iPad horizontal, laptops chicas): la foto no debe tapar el texto ni los botones */
+        @media (min-width: 901px) and (max-width: 1279px) {
+            .influ-hero-characters { height: auto; max-height: 92%; max-width: calc(37% + 100px); }
+        }
+
         @media (max-width: 768px) {
-            .influ-audience-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .influ-audience-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
             .influ-services-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
             .influ-brand-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
             .influ-why-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
@@ -900,7 +905,9 @@
         @media (max-width: 480px) {
             .influ-hero-left h1 { font-size: 2rem; }
             .influ-hero-left { padding: 32px 18px 36px; }
-            .btn-influ-primary, .btn-influ-secondary { width: 100%; justify-content: center; }
+            .btn-influ-primary, .btn-influ-secondary { width: 100%; justify-content: center; white-space: normal; text-align: center; padding-left: 18px; padding-right: 18px; }
+            .influ-audience-card { padding: var(--spacing-2xl) var(--spacing-lg); }
+            .influ-audience-card .btn { white-space: normal; text-align: center; justify-content: center; padding-left: 18px; padding-right: 18px; }
             .influ-hero-right { height: 65vw; min-height: 240px; max-height: 340px; }
             .influ-hero-characters { height: 90%; max-height: 320px; }
             .influ-hero-badge { font-size: 0.75rem; padding: 7px 14px; }
@@ -924,7 +931,6 @@
       <a href="/#metodo" data-i18n="nav_method">MÉTODO</a>
       <a href="/#nosotros" data-i18n="nav_about">NOSOTROS</a>
       <a href="/#contacto" data-i18n="nav_contact">CONTACTO</a>
-      <button class="lang-toggle lab-lang" id="lang-toggle" type="button" aria-label="Cambiar idioma"><span style="color: #EDE7DD;">ES</span> / EN</button>
       <a href="https://wa.me/529982570828?text=Hola%2C%20me%20interesa%20agendar%20una%20consulta%20con%20Emp%C3%ADrica%20Legal%20Lab." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 11px 20px; font-weight: 700; letter-spacing: 0.06em;">AGENDAR →</a>
     </div>
     <button class="lab-nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -938,7 +944,7 @@
         <!-- Panel izquierdo con texto -->
         <div class="influ-hero-left">
             <span class="influ-hero-tag">Representación Digital &mdash; Management &amp; Asesoría Legal</span>
-            <h1>Tu Carrera Digital,<br><span class="text-gold">Profesionalmente<br>Representada</span></h1>
+            <h1>Representación legal <span class="text-gold">para influencers y creadores de contenido</span></h1>
             <p class="hero-subtitle">Somos el equipo legal y comercial que los influencers y creadores en México necesitan. Negociamos con marcas, protegemos tu imagen, gestionamos tus contratos y manejamos todo lo fiscal para que tú solo te enfoques en crear.</p>
 
             <ul class="influ-hero-checklist">
