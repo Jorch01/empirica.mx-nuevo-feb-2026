@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Analítica solo en el sitio publicado: las pruebas locales no cuentan como visitas. -->
-    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname)) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
+    <!-- Analítica solo en el sitio publicado y con visitantes reales: las pruebas locales y los navegadores automatizados no cuentan como visitas. -->
+    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname) || navigator.webdriver) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -12,8 +12,8 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lawyers in Cancún | Empírica Legal Lab | English-Speaking Law Firm</title>
-    <meta name="description" content="English-speaking law firm in Cancún, Mexico. Real estate disputes and fraud, litigation and amparo, trademarks and intellectual property, corporate law and legal notices in Quintana Roo and Yucatán. WhatsApp +52 998 257 0828">
+    <title>Empírica Legal Lab | English-Speaking Law Firm in Cancún</title>
+    <meta name="description" content="English-speaking law firm in Cancún, Mexico: real estate disputes and fraud, litigation, amparo and trademarks. Free case evaluation by WhatsApp.">
     <meta name="author" content="Empírica Legal Lab">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -28,7 +28,7 @@
     <link rel="alternate" hreflang="x-default" href="https://empirica.mx/">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="Lawyers in Cancún | Empírica Legal Lab | English-Speaking Law Firm">
+    <meta property="og:title" content="Empírica Legal Lab | English-Speaking Law Firm in Cancún">
     <meta property="og:description" content="English-speaking law firm in Cancún. Real estate disputes and fraud, litigation and amparo, trademarks and intellectual property, corporate law and legal notices in Quintana Roo and Yucatán.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://empirica.mx/en.html">
@@ -41,7 +41,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lawyers in Cancún | Empírica Legal Lab | English-Speaking Law Firm">
+    <meta name="twitter:title" content="Empírica Legal Lab | English-Speaking Law Firm in Cancún">
     <meta name="twitter:description" content="English-speaking law firm in Cancún. Real estate disputes and fraud, litigation and amparo, trademarks and intellectual property, corporate law and legal notices in Quintana Roo and Yucatán.">
     <meta name="twitter:image" content="https://empirica.mx/assets/images/logo/og-image.png">
 
@@ -101,11 +101,6 @@
             "addressLocality": "Cancún",
             "addressRegion": "Quintana Roo",
             "addressCountry": "MX"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "21.1619",
-            "longitude": "-86.8515"
         },
         "areaServed": [
             {
@@ -230,9 +225,9 @@
         },
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "09:00",
-            "closes": "18:00"
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "00:00",
+            "closes": "23:59"
         }
     }
     </script>
@@ -265,7 +260,7 @@
       <a href="#metodo">METHOD</a>
       <a href="#nosotros">ABOUT</a>
       <a href="#contacto">CONTACT</a>
-      <a class="lab-lang" href="index.html" hreflang="es" lang="es" aria-label="Leer esta página en español">ES / <b>EN</b></a>
+      <a class="lab-lang" href="/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES / <b>EN</b></a>
       <a href="https://wa.me/529982570828?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20case%20evaluation%20with%20Emp%C3%ADrica%20Legal%20Lab." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 11px 20px; font-weight: 700; letter-spacing: 0.06em;">BOOK →</a>
     </div>
     <button class="lab-nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -277,13 +272,13 @@
   <div class="lab-hero" id="inicio" style="position: relative; padding: 96px 64px 88px; overflow: hidden;">
     <img src="assets/images/logo/marca-rosa.png" alt="" class="lab-watermark" style="position: absolute; right: -80px; top: 40px; width: 520px; opacity: 0.07;">
     <div style="position: relative; display: flex; flex-direction: column; gap: 34px;">
-      <div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: #CFA892;">
-        <span style="width: 6px; height: 6px; background: #CFA892; border-radius: 50%; display: inline-block;"></span>
-        <span>CANCÚN · QUINTANA ROO</span>
+      <h1 class="lab-kicker" style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; color: #CFA892; margin: 0;">
+        <span style="width: 6px; height: 6px; background: #CFA892; border-radius: 50%; display: inline-block; flex: none;"></span>
+        <span>ENGLISH-SPEAKING LAW FIRM IN CANCÚN, MEXICO</span>
         <span style="color: rgba(207, 168, 146, 0.4);">/</span>
         <span style="color: #8FA096;">SERVICES IN SPANISH AND ENGLISH</span>
-      </div>
-      <h1 class="lab-h1" style="font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 900px; text-wrap: pretty;">We are not the typical law firm.<br><span style="color: #CFA892;">We are your legal lab.</span></h1>
+      </h1>
+      <p class="lab-h1" style="font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 900px; text-wrap: pretty;">We are not the typical law firm.<br><span style="color: #CFA892;">We are your legal lab.</span></p>
       <p style="max-width: 600px; font-size: 17.5px; line-height: 1.64; color: #A6B5AB; margin: 0;">Legal experience with a fresh, innovative approach, supporting entrepreneurs and companies at every stage of their growth.</p>
       <div class="lab-ctas" style="display: flex; align-items: center; gap: 14px; margin-top: 6px;">
         <a href="https://wa.me/529982570828?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20case%20evaluation%20with%20Emp%C3%ADrica%20Legal%20Lab." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 17px 32px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.02em;">Book a consultation</a>
@@ -316,8 +311,8 @@
           <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">ILEC</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 9px; padding: 24px 0 0 20px;">
-          <span style="font-size: 10px; letter-spacing: 0.14em; color: #6E8077;">HOURS</span>
-          <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">9–18</span>
+          <span style="font-size: 10px; letter-spacing: 0.14em; color: #6E8077;">MON–SAT</span>
+          <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">24 h</span>
         </div>
       </div>
     </div>
@@ -505,7 +500,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="#CFA892"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"></path></svg>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="#CFA892"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"></path></svg>
         </div>
-        <span id="g-count" style="font-size: 14px; color: #8FA096;">16 verified reviews</span>
+        <span id="g-count" style="font-size: 14px; color: #8FA096;">19 reviews on Google</span>
         <button type="button" class="lab-rev-all" id="g-open-all" hidden><span>READ ALL REVIEWS</span> →</button>
       </div>
       <div style="border: 1px solid rgba(207, 168, 146, 0.2); background: #1B2C27; padding: 34px 30px; display: flex; gap: 30px; align-items: center;">
@@ -547,7 +542,7 @@
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #CFA892;">MANAGING PARTNER</span>
             <span style="font-size: 14px; line-height: 1.55; color: #8FA096;">Strategic litigation, real estate disputes and amparo</span>
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077; margin-top: 2px;">LL.M. IN AMPARO</span>
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077;">PROF. LICENSE 08799163</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077;">LAW DEGREE LICENSE 08799163</span>
             <a class="lab-team-link" href="lawyer-jorge-israel-clemente-marie.html">VIEW PROFILE →</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 7px; padding: 24px 0 0 24px;">
@@ -555,7 +550,7 @@
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #CFA892;">MANAGING PARTNER</span>
             <span style="font-size: 14px; line-height: 1.55; color: #8FA096;">Corporate law, trademarks, intellectual property and creators</span>
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077; margin-top: 2px;">LL.M. IN AMPARO</span>
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077;">PROF. LICENSE 8983719</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #6E8077;">LAW DEGREE LICENSE 8983719</span>
             <a class="lab-team-link" href="lawyer-frida-delgado-pujol.html">VIEW PROFILE →</a>
           </div>
         </div>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Analítica solo en el sitio publicado: las pruebas locales no cuentan como visitas. -->
-    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname)) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
+    <!-- Analítica solo en el sitio publicado y con visitantes reales: las pruebas locales y los navegadores automatizados no cuentan como visitas. -->
+    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname) || navigator.webdriver) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -12,8 +12,8 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empírica Legal Lab | Abogados en Cancún, Quintana Roo</title>
-    <meta name="description" content="Abogados en Cancún: litigio civil y mercantil, juicio de amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán. Escríbenos por WhatsApp.">
+    <title>Empírica Legal Lab | Despacho de abogados en Cancún</title>
+    <meta name="description" content="Despacho de abogados en Cancún: litigio, amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán. Agenda por WhatsApp.">
     <meta name="keywords" content="abogados Cancún, abogado en Cancún, despacho de abogados Cancún, abogado amparista Cancún, juicio de amparo Quintana Roo, litigio civil y mercantil Cancún, registro de marca IMPI, registro de marcas Cancún, derechos de autor INDAUTOR, disputas inmobiliarias Cancún, fraude inmobiliario Cancún, fideicomiso zona restringida, derecho corporativo, contratos personalizados, publicación de edictos Quintana Roo, publicación de edictos Yucatán, edictos Cancún, edictos Mérida, edictos judiciales, edictos sucesorios, Empírica Legal Lab">
     <meta name="author" content="Empírica Legal Lab">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -29,8 +29,8 @@
     <link rel="alternate" hreflang="x-default" href="https://empirica.mx/">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="Empírica Legal Lab | Abogados en Cancún, Quintana Roo">
-    <meta property="og:description" content="Abogados en Cancún: litigio, juicio de amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán.">
+    <meta property="og:title" content="Empírica Legal Lab | Despacho de abogados en Cancún">
+    <meta property="og:description" content="Despacho de abogados en Cancún: litigio, amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://empirica.mx">
     <meta property="og:image" content="https://empirica.mx/assets/images/logo/og-image.png">
@@ -42,8 +42,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Empírica Legal Lab | Abogados en Cancún, Quintana Roo">
-    <meta name="twitter:description" content="Abogados en Cancún: litigio, juicio de amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán.">
+    <meta name="twitter:title" content="Empírica Legal Lab | Despacho de abogados en Cancún">
+    <meta name="twitter:description" content="Despacho de abogados en Cancún: litigio, amparo, registro de marcas y disputas inmobiliarias en Quintana Roo y Yucatán.">
     <meta name="twitter:image" content="https://empirica.mx/assets/images/logo/og-image.png">
 
     <!-- Favicon -->
@@ -76,6 +76,12 @@
                 "telephone": "+529982570828",
                 "email": "frida@empirica.mx",
                 "priceRange": "$$",
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    "opens": "00:00",
+                    "closes": "23:59"
+                },
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "Av. La Luna 4",
@@ -281,13 +287,13 @@
   <div class="lab-hero" id="inicio" style="position: relative; padding: 96px 64px 88px; overflow: hidden;">
     <img src="assets/images/logo/marca-rosa.png" alt="" class="lab-watermark" style="position: absolute; right: -80px; top: 40px; width: 520px; opacity: 0.07;">
     <div style="position: relative; display: flex; flex-direction: column; gap: 34px;">
-      <div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: #CFA892;">
-        <span style="width: 6px; height: 6px; background: #CFA892; border-radius: 50%; display: inline-block;"></span>
-        <span data-i18n="lab_eyebrow_1">CANCÚN · QUINTANA ROO</span>
+      <h1 class="lab-kicker" style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; color: #CFA892; margin: 0;">
+        <span style="width: 6px; height: 6px; background: #CFA892; border-radius: 50%; display: inline-block; flex: none;"></span>
+        <span data-i18n="lab_eyebrow_1">DESPACHO DE ABOGADOS EN CANCÚN, QUINTANA ROO</span>
         <span style="color: rgba(207, 168, 146, 0.4);">/</span>
         <span style="color: #8FA096;" data-i18n="lab_eyebrow_2">SERVICIOS EN ESPAÑOL E INGLÉS</span>
-      </div>
-      <h1 class="lab-h1" data-i18n="lab_hero_h1" style="font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 900px; text-wrap: pretty;">No somos el típico despacho.<br><span style="color: #CFA892;">Somos tu laboratorio legal.</span></h1>
+      </h1>
+      <p class="lab-h1" data-i18n="lab_hero_h1" style="font-size: 76px; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 900px; text-wrap: pretty;">No somos el típico despacho.<br><span style="color: #CFA892;">Somos tu laboratorio legal.</span></p>
       <p style="max-width: 600px; font-size: 17.5px; line-height: 1.64; color: #A6B5AB; margin: 0;" data-i18n="lab_hero_sub"><a href="landing-abogados-cancun.html" title="Abogados en Cancún: litigio y defensa legal" style="color: #EDE7DD; text-decoration: underline; text-decoration-color: rgba(207,168,146,.6); text-underline-offset: 4px;">Abogados en Cancún</a> para litigio, amparo, marcas y disputas inmobiliarias en Quintana Roo y Yucatán. Experiencia jurídica con un enfoque fresco e innovador para acompañar a emprendedores y empresas en cada etapa de su crecimiento.</p>
       <div class="lab-ctas" style="display: flex; align-items: center; gap: 14px; margin-top: 6px;">
         <a href="https://wa.me/529982570828?text=Hola%2C%20me%20interesa%20agendar%20una%20consulta%20con%20Emp%C3%ADrica%20Legal%20Lab." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 17px 32px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.02em;" data-i18n="lab_cta_book">Agendar consulta</a>
@@ -320,8 +326,8 @@
           <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">ILEC</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 9px; padding: 24px 0 0 20px;">
-          <span style="font-size: 10px; letter-spacing: 0.14em; color: #8FA096;" data-i18n="lab_spec_hours">HORARIO</span>
-          <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">9–18</span>
+          <span style="font-size: 10px; letter-spacing: 0.14em; color: #8FA096;" data-i18n="lab_spec_hours">LUN–SÁB</span>
+          <span style="font-size: 26px; font-weight: 700; color: #EDE7DD; letter-spacing: -0.02em;">24 h</span>
         </div>
       </div>
     </div>
@@ -509,7 +515,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="#CFA892"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"></path></svg>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="#CFA892"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"></path></svg>
         </div>
-        <span id="g-count" style="font-size: 14px; color: #8FA096;" data-i18n="lab_rev_count">16 opiniones verificadas</span>
+        <span id="g-count" style="font-size: 14px; color: #8FA096;" data-i18n="lab_rev_count">19 opiniones en Google</span>
         <button type="button" class="lab-rev-all" id="g-open-all" hidden><span data-i18n="lab_rev_all">LEER TODAS LAS RESEÑAS</span> →</button>
       </div>
       <div style="border: 1px solid rgba(207, 168, 146, 0.2); background: #1B2C27; padding: 34px 30px; display: flex; gap: 30px; align-items: center;">
@@ -551,7 +557,7 @@
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #CFA892;" data-i18n="lab_role_1">SOCIO TITULAR</span>
             <span style="font-size: 14px; line-height: 1.55; color: #8FA096;" data-i18n="lab_area_1">Litigio estratégico, disputas inmobiliarias y amparo</span>
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096; margin-top: 2px;" data-i18n="lab_deg_1">MAESTRO EN AMPARO</span>
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096;" data-i18n="lab_ced_1">CÉD. PROF. 08799163</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096;" data-i18n="lab_ced_1">CÉD. LIC. EN DERECHO 08799163</span>
             <a class="lab-team-link" href="abogado-jorge-israel-clemente-marie.html" data-i18n="lab_profile">VER PERFIL →</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 7px; padding: 24px 0 0 24px;">
@@ -559,7 +565,7 @@
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #CFA892;" data-i18n="lab_role_2">SOCIA TITULAR</span>
             <span style="font-size: 14px; line-height: 1.55; color: #8FA096;" data-i18n="lab_area_2">Derecho corporativo, marcas, propiedad intelectual y creadores</span>
             <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096; margin-top: 2px;" data-i18n="lab_deg_2">MAESTRA EN AMPARO</span>
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096;" data-i18n="lab_ced_2">CÉD. PROF. 8983719</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.1em; color: #8FA096;" data-i18n="lab_ced_2">CÉD. LIC. EN DERECHO 8983719</span>
             <a class="lab-team-link" href="abogada-frida-delgado-pujol.html" data-i18n="lab_profile">VER PERFIL →</a>
           </div>
         </div>
