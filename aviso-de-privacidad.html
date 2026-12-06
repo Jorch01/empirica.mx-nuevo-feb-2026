@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Analítica solo en el sitio publicado: las pruebas locales no cuentan como visitas. -->
-    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname)) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
+    <!-- Analítica solo en el sitio publicado y con visitantes reales: las pruebas locales y los navegadores automatizados no cuentan como visitas. -->
+    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname) || navigator.webdriver) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -107,15 +107,15 @@
     <!-- NAVBAR -->
     <nav class="navbar scrolled" id="navbar">
         <div class="container navbar-inner">
-            <a href="index.html" class="navbar-brand">
+            <a href="/" class="navbar-brand">
                 <span class="brand-empirica">empírica</span>
                 <span class="brand-legal">LEGAL LAB</span>
             </a>
             <div class="navbar-links" id="nav-links">
-                <a href="index.html#servicios">Servicios</a>
-                <a href="index.html#nosotros">Nosotros</a>
-                <a href="index.html#contacto">Contacto</a>
-                <a href="index.html#consulta" class="btn btn-nav">Agendar Consulta</a>
+                <a href="/#servicios">Servicios</a>
+                <a href="/#nosotros">Nosotros</a>
+                <a href="/#contacto">Contacto</a>
+                <a href="/#contacto" class="btn btn-nav">Agendar Consulta</a>
             </div>
             <button class="navbar-toggle" id="nav-toggle" aria-label="Abrir menú">
                 <i class="fas fa-bars"></i>
@@ -128,7 +128,7 @@
         <div class="container">
             <div class="legal-content">
 
-                <a href="index.html" class="legal-back"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+                <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
 
                 <h1>Aviso de Privacidad Integral</h1>
                 <p class="legal-date">Última actualización: 14 de noviembre de 2026</p>
