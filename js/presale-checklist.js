@@ -103,7 +103,10 @@
         }
 
         if (typeof window.gtag === 'function') {
+            // send_to: la página carga la etiqueta de Google dos veces (en línea y desde GTM); sin destino explícito
+            // el evento se pierde cuando gana la instancia de GTM (medido: 0 de 5; con send_to se envía siempre).
             window.gtag('event', 'checklist_complete', {
+                send_to: 'G-YHSKT7WH3Q',
                 checklist: 'presale_safety',
                 risk_level: r.level,
                 risk_points: r.points
