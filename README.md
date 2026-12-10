@@ -10,6 +10,7 @@ Sitio web moderno para **Empírica Legal Lab** — despacho jurídico enfocado e
 ├── landing-*.html                # Una página por servicio (las de disputas, en español y en inglés)
 │   ├── landing-amparo-cancun.html          # Abogado de amparo en Cancún (misma plantilla que edictos)
 │   └── landing-registro-marcas-cancun.html # Registro de marcas en Cancún + Verificador de viabilidad de marca
+├── trademark-registration-mexico.html # Marcas para empresas extranjeras (inglés, con resumen en chino)
 ├── abogado-*.html, abogada-*.html, lawyer-*.html
 │                                 # Perfiles de los socios, en español y en inglés
 ├── css/styles.css                # Estilos (responsive, animaciones)
@@ -79,3 +80,13 @@ Mientras `turnstileSiteKey` esté vacía en `js/verificador-config.js`, el verif
 
 `js/verificador-marca-motor.js` se regenera desde la app con
 `node herramientas/generar-verificador-sitio.js <ruta>/js/verificador-marca-motor.js` (en `TSJ_Filing_online`).
+
+## Pendientes
+
+- **WeChat en `trademark-registration-mexico.html`.** El despacho aún no tiene cuenta de WeChat (diciembre de 2026),
+  así que el contacto para visitantes de China es solo el correo. Cuando exista la cuenta, y alguien vaya a contestar
+  los mensajes, poner el ID en `WECHAT_ID` (busca `TODO(WeChat)`): los botones de WeChat del hero, del resumen en chino
+  y de contacto aparecen solos y registran `wechat_click` en GA4.
+- **Alias de correo para esa misma página.** Crear un alias propio (p. ej., `trademarks@empirica.mx`) que llegue al
+  correo actual y cambiarlo en los enlaces `mailto` con `data-contacto="correo"` (busca `TODO(correo)`). Así se cuentan
+  los contactos que llegan por esa página aunque la analítica no cargue en China.

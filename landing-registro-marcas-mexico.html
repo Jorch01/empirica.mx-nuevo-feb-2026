@@ -19,6 +19,11 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://empirica.mx/landing-registro-marcas-mexico.html">
 
+    <!-- hreflang (recíproco con la versión en inglés para empresas extranjeras) -->
+    <link rel="alternate" hreflang="es-MX" href="https://empirica.mx/landing-registro-marcas-mexico.html">
+    <link rel="alternate" hreflang="en" href="https://empirica.mx/trademark-registration-mexico.html">
+    <link rel="alternate" hreflang="x-default" href="https://empirica.mx/landing-registro-marcas-mexico.html">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="Registro de Marcas en México | Empírica Legal Lab">
     <meta property="og:description" content="Registro y defensa de marcas ante el IMPI en todo México: búsqueda de anterioridades, oposiciones, vigilancia y derechos de autor ante el INDAUTOR.">
@@ -819,6 +824,10 @@
         .mx-texto p a, .mx-faq a { color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 3px; }
         /* Que el texto del hero no quede debajo de los personajes en pantallas anchas */
         @media (min-width: 901px) { .marcas-hero-left .hero-subtitle { max-width: 25rem; } }
+        /* Entre 901 y 1280 px la foto crecía con la altura del hero y tapaba el texto y los botones:
+           se limita su ancho para que se quede del lado derecho (igual que en trademark-registration-mexico.html) */
+        @media (min-width: 901px) { .marcas-hero-characters { height: auto; max-height: 92%; max-width: 40%; } }
+        @media (min-width: 1281px) { .marcas-hero-characters { max-width: 46%; } }
         .mx-lista { list-style: none; padding: 0; margin: 0 0 var(--spacing-lg); display: grid; gap: 12px; }
         .mx-lista li { position: relative; padding-left: 28px; color: var(--color-cream); line-height: 1.7; }
         .mx-lista li::before { content: '→'; position: absolute; left: 0; color: var(--color-gold); font-family: var(--font-mono); }
@@ -859,6 +868,7 @@
       <a href="/#metodo" data-i18n="nav_method">MÉTODO</a>
       <a href="/#nosotros" data-i18n="nav_about">NOSOTROS</a>
       <a href="/#contacto" data-i18n="nav_contact">CONTACTO</a>
+      <a class="lab-lang" href="trademark-registration-mexico.html" hreflang="en" lang="en" aria-label="Read this page in English"><b>ES</b> / EN</a>
       <a href="https://wa.me/529982570828?text=Hola%2C%20me%20interesa%20agendar%20una%20consulta%20con%20Emp%C3%ADrica%20Legal%20Lab." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 11px 20px; font-weight: 700; letter-spacing: 0.06em;">AGENDAR →</a>
     </div>
     <button class="lab-nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -1217,6 +1227,7 @@
       <a href="landing-abogados-cancun.html">ABOGADOS EN CANCÚN</a>
       <a href="landing-amparo-cancun.html">ABOGADO DE AMPARO EN CANCÚN</a>
       <a href="landing-registro-marcas-cancun.html">REGISTRO DE MARCAS EN CANCÚN</a>
+      <a href="trademark-registration-mexico.html" hreflang="en" lang="en">TRADEMARKS FOR FOREIGN COMPANIES</a>
       <a href="landing-legal-services-cancun.html">LEGAL SERVICES FOR FOREIGNERS</a>
       <a href="landing-edictos-quintana-roo.html">EDICTOS QUINTANA ROO Y YUCATÁN</a>
       <a href="landing-representacion-influencers.html">REPRESENTACIÓN DE INFLUENCERS</a>
