@@ -3,13 +3,15 @@
 <head>
     <!--
       BORRADOR (12-dic-2026). No indexable, fuera del sitemap y sin enlaces desde otras páginas.
+      Revisión del 12-dic-2026: citas de la LFPPI cotejadas con el repositorio de legislación (última reforma DOF 13-11-2026)
+      y con el Reglamento (DOF 28-04-2026); Marcanet y MARCia se retiran el 31-dic-2026 y los sustituye Marcanet 2.0.
       Antes de publicar:
-        1. Revisión jurídica de Frida o Jorge: los artículos de la LFPPI (172, 173 fr. XVIII, 178, 221 y 233) se tomaron
-           del texto que ya publican las landings de marcas; no se cotejaron con el repositorio de legislación.
-        2. Confirmar que Marcanet y MARCia siguen siendo los buscadores del IMPI y lo que ofrece cada uno.
-        3. Confirmar el enlace a la LFPPI en "Fuentes" y poner la fecha de revisión jurídica en la firma.
-        4. Publicar: robots a "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-           quitar el aviso .lab-borrador, agregar la URL a sitemap.xml y enlazarla desde las dos landings de marcas.
+        1. Poner en la firma quién hizo la revisión jurídica y cuándo (hoy dice "pendiente").
+        2. robots a "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1", quitar el aviso
+           .lab-borrador y su <style>, poner datePublished real en el JSON-LD, agregar la URL a sitemap.xml y enlazarla
+           desde las dos landings de marcas.
+        3. El verificador consulta MARCia y Marcanet: pasarlo a Marcanet 2.0 (TSJ_Filing_online) antes del 31-dic-2026.
+        4. Falta el enlace oficial al Reglamento de la LFPPI en "Fuentes".
     -->
     <!-- Analítica solo en el sitio publicado y con visitantes reales: las pruebas locales y los navegadores automatizados no cuentan como visitas. -->
     <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname) || navigator.webdriver) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
@@ -23,14 +25,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¿Cómo saber si una marca ya está registrada en México?</title>
-    <meta name="description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta name="description" content="Cómo revisar en Marcanet 2.0 del IMPI si una marca ya está registrada: clases, parecidos, vigencia, nombre comercial y qué hacer si aparece.">
     <meta name="author" content="Frida Delgado Pujol, Empírica Legal Lab">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="¿Cómo saber si una marca ya está registrada en México?">
-    <meta property="og:description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta property="og:description" content="Cómo revisar en Marcanet 2.0 del IMPI si una marca ya está registrada: clases, parecidos, vigencia, nombre comercial y qué hacer si aparece.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/">
     <meta property="og:image" content="https://empirica.mx/assets/images/logo/og-image.png">
@@ -42,7 +44,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="¿Cómo saber si una marca ya está registrada en México?">
-    <meta name="twitter:description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta name="twitter:description" content="Cómo revisar en Marcanet 2.0 del IMPI si una marca ya está registrada: clases, parecidos, vigencia, nombre comercial y qué hacer si aparece.">
     <meta name="twitter:image" content="https://empirica.mx/assets/images/logo/og-image.png">
 
     <!-- Favicon -->
@@ -111,7 +113,7 @@
                 "@type": "Article",
                 "@id": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/#article",
                 "headline": "¿Cómo saber si una marca o nombre comercial ya está registrado en México?",
-                "description": "Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.",
+                "description": "Cómo revisar en Marcanet 2.0 del IMPI si una marca ya está registrada: clases, parecidos, vigencia, nombre comercial y qué hacer si aparece.",
                 "inLanguage": "es-MX",
                 "url": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/",
                 "mainEntityOfPage": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/",
@@ -134,7 +136,7 @@
                         "name": "Instituto Mexicano de la Propiedad Industrial (IMPI)"
                     }
                 ],
-                "keywords": "cómo saber si una marca está registrada, consulta registro de marca, nombre comercial registrado, buscar marca IMPI, Marcanet, MARCia"
+                "keywords": "cómo saber si una marca está registrada, consulta registro de marca, nombre comercial registrado, buscar marca IMPI, Marcanet 2.0"
             },
             {
                 "@type": "BreadcrumbList",
@@ -211,7 +213,7 @@
       <p class="lab-lead">Antes de mandar a hacer el logotipo, el letrero o el dominio, revisa si alguien ya tiene tu nombre ante el IMPI. Buscar el nombre exacto no basta: también cuentan las marcas que se le parecen.</p>
       <div class="lab-author">
         <img src="/assets/images/team/frida-delgado-pujol.jpg" alt="Frida Delgado Pujol" width="56" height="56" loading="lazy">
-        <p>Por <a href="/abogada-frida-delgado-pujol.html">Frida Delgado Pujol</a>, abogada con cédula profesional 8983719, socia titular de Empírica Legal Lab, Cancún. Lleva las marcas y la propiedad intelectual del despacho. <b>Revisión jurídica: pendiente.</b></p>
+        <p>Por <a href="/abogada-frida-delgado-pujol.html">Frida Delgado Pujol</a>, abogada con cédula profesional 8983719, socia titular de Empírica Legal Lab, Cancún. Lleva las marcas y la propiedad intelectual del despacho. Actualizada en diciembre de 2026: incluye la reforma de abril de 2026 y Marcanet 2.0. <b>Revisión jurídica: pendiente.</b></p>
       </div>
     </div>
   </div>
@@ -220,7 +222,7 @@
     <div class="lab-doc">
       <article class="lab-article">
         <h2 id="respuesta-corta">La respuesta corta</h2>
-        <p>Busca el nombre en los sistemas de consulta del IMPI (<strong>Marcanet</strong> y <strong>MARCia</strong>), en la clase de tus productos o servicios y en las clases relacionadas. Pero que tu nombre <strong>no aparezca idéntico no significa que esté libre</strong>: la ley impide registrar signos idénticos o <strong>semejantes en grado de confusión</strong> a una marca registrada y vigente, o a una solicitud presentada antes, para los mismos o similares productos o servicios (Ley Federal de Protección a la Propiedad Industrial, artículo 173, fracción XVIII).</p>
+        <p>Busca el nombre en <a href="https://marcanet2.impi.gob.mx/" target="_blank" rel="noopener"><strong>Marcanet 2.0</strong></a>, el buscador de marcas del IMPI, en la clase de tus productos o servicios y en las clases relacionadas. Pero que tu nombre <strong>no aparezca idéntico no significa que esté libre</strong>: la ley impide registrar signos idénticos o <strong>semejantes en grado de confusión</strong> a una marca registrada y vigente, o a una solicitud presentada antes, para los mismos o similares productos o servicios (Ley Federal de Protección a la Propiedad Industrial, artículo 173, fracción XVIII).</p>
         <p>Si quieres un primer panorama en dos minutos, usa nuestro <a href="/landing-registro-marcas-cancun.html#verificador">verificador de viabilidad de marca</a>: busca tu nombre y sus parecidos en las clases que elijas y te da un semáforo.</p>
 
         <h2 id="paso-1">Paso 1. Define qué vas a vender y en qué clase</h2>
@@ -233,54 +235,64 @@
         </ul>
         <p>Si no sabes cuál es la tuya, empieza por la del producto o servicio principal y anota las que podrían venir después.</p>
 
-        <h2 id="paso-2">Paso 2. Busca la denominación en el IMPI</h2>
-        <p>El IMPI tiene dos sistemas públicos de consulta de marcas:</p>
+        <h2 id="paso-2">Paso 2. Busca en Marcanet 2.0</h2>
+        <p>El IMPI concentró sus búsquedas en <a href="https://marcanet2.impi.gob.mx/" target="_blank" rel="noopener">Marcanet 2.0</a>, que sustituye a Marcanet y MARCia desde el 31 de diciembre de 2026. Tiene cuatro búsquedas:</p>
         <ul>
-          <li><strong>Marcanet:</strong> búsqueda por denominación, con resultados por clase y la ficha de cada expediente (titular, estado, productos o servicios que ampara).</li>
-          <li><strong>MARCia:</strong> además de la denominación, permite buscar por imagen. Úsalo si tu marca tiene logotipo o diseño.</li>
+          <li><strong>Simple:</strong> por el nombre, por una palabra del nombre o por sinónimos.</li>
+          <li><strong>Fonética:</strong> encuentra lo que suena igual aunque se escriba distinto.</li>
+          <li><strong>Figurativa:</strong> subes tu logotipo y busca diseños parecidos.</li>
+          <li><strong>Especializada.</strong></li>
         </ul>
+        <p>El listado de resultados no dice si la marca sigue vigente: <strong>abre el detalle del expediente</strong> y revisa la fecha de vigencia y los productos o servicios que ampara.</p>
         <p>Busca primero el nombre exacto y luego sólo la parte distintiva: si tu marca es “Café La Ceiba”, busca también “La Ceiba” y “Ceiba”.</p>
 
         <h2 id="paso-3">Paso 3. Busca también lo que se parece</h2>
-        <p>El IMPI no compara sólo letra por letra: compara cómo se ve, cómo suena y qué idea transmite. Busca:</p>
+        <p>El IMPI no compara sólo letra por letra: compara cómo se ve, cómo suena y qué idea transmite. La búsqueda fonética de Marcanet 2.0 cubre lo que suena igual; la de sinónimos, lo que transmite la misma idea, y la figurativa, el logotipo. Revisa además:</p>
         <ul>
           <li>Plural y singular, con y sin espacios, con y sin acentos.</li>
-          <li>Lo que suena igual aunque se escriba distinto (“Kasa” y “Casa”, “Xpress” y “Express”).</li>
+          <li>Lo que suena igual aunque se escriba distinto (“Kasa” y “Casa”, “Zielo” y “Cielo”).</li>
           <li>Traducciones: “Sol Azul” y “Blue Sun”.</li>
-          <li>La palabra con prefijos o sufijos comunes (“Mi”, “Pro”, “Mx”, “Plus”).</li>
+          <li>La palabra con prefijos o sufijos comunes (“Mi”, “Pro”, “Mx”, “Plus”): agregarle una palabra a una marca ajena casi nunca basta para distinguirse.</li>
         </ul>
 
         <h2 id="paso-4">Paso 4. Revisa el estado de cada resultado</h2>
-        <p>Que aparezca un expediente no siempre significa que estés bloqueado. Abre la ficha y revisa:</p>
+        <p>Que aparezca un expediente no siempre significa que estés bloqueado. Abre el detalle y revisa:</p>
         <ul>
           <li><strong>Si es un registro vigente o una solicitud en trámite.</strong> Las dos pueden impedir tu registro: la ley protege también a quien presentó su solicitud antes (artículo 173, fracción XVIII).</li>
-          <li><strong>La vigencia.</strong> El registro dura diez años desde que se otorga y se puede renovar por periodos iguales (artículo 178).</li>
-          <li><strong>La declaración de uso.</strong> El titular debe declarar el uso de su marca en los tres meses siguientes al tercer aniversario del registro; si no lo hace, el registro caduca de pleno derecho (artículo 233).</li>
-          <li><strong>Los productos o servicios que ampara.</strong> Una marca parecida en una clase lejana a la tuya puede no ser un obstáculo; en una clase relacionada, casi siempre lo es.</li>
+          <li><strong>La vigencia.</strong> El registro dura diez años desde que se otorga y se puede renovar por periodos iguales (artículo 178). <strong>Vencida no quiere decir libre:</strong> el titular puede renovarla hasta seis meses después del vencimiento (artículo 237), y durante ese plazo el registro sigue siendo un obstáculo (artículo 173, último párrafo).</li>
+          <li><strong>La declaración de uso.</strong> Los registros otorgados desde el 10 de agosto de 2018 deben declarar el uso de la marca en los tres meses siguientes al tercer aniversario del registro; si no se presenta, el registro caduca de pleno derecho, y una vez presentada, el registro sólo protege los productos o servicios declarados (artículo 233). Los registros anteriores no tienen esa obligación (artículo décimo primero transitorio): si no se usan, la vía contra ellos es pedir su caducidad por tres años sin uso (artículo 235).</li>
+          <li><strong>Los productos o servicios que ampara.</strong> Una marca parecida en una clase lejana a la tuya puede no ser un obstáculo; en una clase relacionada, casi siempre lo es. La excepción son las <strong>marcas notorias y famosas</strong>, que bloquean en cualquier clase (artículo 173, fracciones XVI y XVII).</li>
         </ul>
 
         <h2 id="paso-5">Paso 5. Revisa las clases relacionadas</h2>
         <p>“Similares” no quiere decir “de la misma clase”. El café empacado (clase 30) y la cafetería (clase 43) están en clases distintas, pero el consumidor puede pensar que vienen de la misma empresa. Revisa las clases que tienen que ver con tu negocio, no sólo la tuya.</p>
 
-        <h2 id="nombre-comercial">¿Y el nombre comercial o la razón social?</h2>
-        <p>Son tres cosas distintas, y sólo una te da exclusividad en todo el país:</p>
+        <h2 id="nombre-comercial">Nombre comercial, razón social y dominio: no son una marca</h2>
+        <p>Son cosas distintas, y sólo la marca registrada te da exclusividad en todo el país:</p>
         <ul>
-          <li><strong>La razón social</strong> (la de tu acta constitutiva o tu alta en el SAT) identifica a tu empresa ante las autoridades. No es un registro de marca.</li>
-          <li><strong>El dominio de internet</strong> o el usuario en redes sociales tampoco lo son.</li>
-          <li><strong>La marca registrada ante el IMPI</strong> te da el derecho exclusivo de usar el nombre para tus productos o servicios en todo México. La ley permite registrar como marca los nombres comerciales (artículo 172).</li>
+          <li><strong>El nombre comercial</strong> (el de tu negocio o local) no se registra: se protege por usarlo, en la zona donde tienes clientela, y en todo el país sólo si tiene difusión nacional masiva y constante (artículo 206). Puedes publicarlo en la Gaceta de la Propiedad Industrial para que se presuma tu buena fe (artículo 207).</li>
+          <li><strong>La razón social</strong> (la de tu acta constitutiva o tu alta en el SAT) identifica a tu empresa ante las autoridades. Si incluye la marca registrada de otra persona en tu mismo giro, te pueden obligar a cambiarla y a pagar daños, salvo que tu razón social sea anterior a esa marca (artículo 174).</li>
+          <li><strong>El dominio de internet</strong> y el usuario en redes sociales no son registros de marca.</li>
+          <li><strong>La marca registrada ante el IMPI</strong> te da el derecho exclusivo de usar el nombre para tus productos o servicios en todo México. El nombre de tu negocio también se puede registrar como marca (artículo 172).</li>
         </ul>
-        <p>Por eso, además del IMPI, busca tu nombre en internet y en redes sociales: si alguien ya lo usa en tu ramo, aunque no lo haya registrado, conviene saberlo antes de invertir.</p>
+        <p>Por eso, además del IMPI, busca tu nombre en internet y en redes sociales: si alguien ya usaba ese nombre en tu giro antes de tu solicitud, puede impedir que registres tu marca (artículo 173, fracción XIX).</p>
 
         <h2 id="no-aparece">Si no aparece nada, ¿ya está libre?</h2>
-        <p>No necesariamente. Los sistemas de consulta del IMPI pueden estar incompletos, desactualizados o fallar, y la búsqueda por parecidos depende de las variantes que se te ocurran. Además, el IMPI hace su propio examen y también niega, entre otros, los nombres técnicos o de uso común de los productos o servicios que se quieren distinguir (artículo 173).</p>
+        <p>No necesariamente. Los sistemas de consulta del IMPI pueden estar incompletos, desactualizados o fallar, y la búsqueda por parecidos depende de las variantes que se te ocurran. Además, el IMPI hace su propio examen y niega, entre otros:</p>
+        <ul>
+          <li>Los nombres genéricos o de uso común de los productos o servicios que se quieren distinguir (artículo 173, fracciones I y I Bis).</li>
+          <li>Los descriptivos, como “Café Orgánico” para café (fracción IV).</li>
+          <li>Los que sólo cambian a capricho la ortografía de una palabra que no se puede registrar, como “Xpress” para mensajería (fracción VI).</li>
+        </ul>
         <p class="lab-callout">Una búsqueda propia sirve para descartar nombres. Para <b>elegir uno e invertir en él</b>, conviene una búsqueda de anterioridades hecha por un abogado, que interprete los resultados y te diga qué tan sólido es tu nombre.</p>
 
-        <h2 id="si-aparece">Si ya está registrada, ¿qué puedes hacer?</h2>
+        <h2 id="si-aparece">Si aparece, ¿qué puedes hacer?</h2>
         <ul>
-          <li>Ajustar el nombre para que sea distintivo, o elegir otro antes de invertir en él.</li>
-          <li>Revisar si el registro anterior ampara realmente tus productos o servicios.</li>
-          <li>Revisar si el registro anterior está vigente o si su titular dejó de declarar el uso.</li>
-          <li>Si alguien solicita una marca parecida a la tuya, oponerte dentro del mes siguiente a que surta efectos su publicación en la Gaceta de la Propiedad Industrial (artículo 221).</li>
+          <li><strong>Ajustar el nombre</strong> para que sea distintivo, o elegir otro antes de invertir en él. Agregarle una palabra casi nunca basta.</li>
+          <li><strong>Revisar qué ampara el registro:</strong> si no cubre tus productos o servicios ni otros relacionados, puede no ser un obstáculo.</li>
+          <li><strong>Pedir una carta de consentimiento</strong> al titular para que las dos marcas coexistan. Se presenta con la solicitud o al contestar un requerimiento del IMPI (artículo 173, penúltimo párrafo; Reglamento de la LFPPI, artículos 88 a 90).</li>
+          <li><strong>Pedir la caducidad</strong>, total o parcial, si el registro tiene tres años sin usarse (artículo 235).</li>
+          <li><strong>Oponerte</strong>, si lo que aparece es una solicitud reciente y tú usabas el nombre antes: tienes un mes desde que surte efectos su publicación en la Gaceta; si llegas tarde, la oposición se desecha (artículo 221).</li>
         </ul>
         <p>Cada caso depende del expediente concreto: con gusto lo revisamos.</p>
 
@@ -290,18 +302,25 @@
 
         <h2 id="preguntas">Preguntas frecuentes</h2>
         <h3>¿Puedo usar una marca que no está registrada?</h3>
-        <p>Puedes usarla, pero sin registro no tienes la exclusividad, y si otra persona la registra antes para los mismos productos o servicios, puedes tener problemas para seguir usándola. Por eso conviene registrarla antes de crecer.</p>
+        <p>Sí, pero sin registro no tienes la exclusividad. Si otra persona la registra, la ley protege a quien ya la usaba de buena fe antes que ella (artículo 175, fracción I). Pero si quieres registrarla tú, primero tendrás que obtener la nulidad del registro del otro, y para pedirla tienes cinco años desde que se publicó. Por eso conviene registrarla antes de crecer.</p>
         <h3>¿Registrar mi empresa ante el SAT protege mi nombre?</h3>
         <p>No. La razón social y el alta en el SAT no son un registro de marca. La exclusividad para usar el nombre con tus productos o servicios viene del registro ante el IMPI.</p>
         <h3>¿Cuánto dura un registro de marca?</h3>
-        <p>Diez años desde que se otorga, renovables por periodos iguales (artículo 178), siempre que se presente la declaración de uso al tercer año (artículo 233).</p>
+        <p>Diez años desde que se otorga, renovables por periodos iguales (artículo 178). Al renovar también se declara el uso (artículo 237), y los registros otorgados desde el 10 de agosto de 2018 deben declararlo además al tercer año (artículo 233).</p>
+        <h3>¿Cuánto tarda el registro?</h3>
+        <p>Para las solicitudes presentadas desde el 4 de abril de 2026, si no hay requerimientos ni oposiciones, la ley da al IMPI hasta cinco meses para resolver (artículo 229 Bis). Con requerimientos u oposiciones, tarda más.</p>
+        <h3>¿Una solicitud cubre varias clases?</h3>
+        <p>No. Cada solicitud es para una sola clase (Reglamento de la LFPPI, artículo 108, fracción I). Si tu marca va en varias clases, se presenta una solicitud por cada una.</p>
         <h3>¿El verificador sustituye una búsqueda de anterioridades?</h3>
         <p>No. El verificador da un panorama inicial y orientativo; la búsqueda de anterioridades de un abogado lo confirma y lo interpreta.</p>
 
         <h2 id="fuentes">Fuentes</h2>
         <ul class="lab-sources">
-          <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPPI.pdf" target="_blank" rel="noopener">Ley Federal de Protección a la Propiedad Industrial</a>, artículos 172, 173, 178, 221 y 233.</li>
+          <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPPI.pdf" target="_blank" rel="noopener">Ley Federal de Protección a la Propiedad Industrial</a>, texto vigente (última reforma DOF 13-11-2026): artículos 172 a 175, 178, 206, 207, 221, 229 Bis, 233, 235 y 237, y artículo décimo primero transitorio.</li>
+          <li>Reglamento de la Ley Federal de Protección a la Propiedad Industrial (DOF 28-04-2026): artículos 88 a 90 y 108.</li>
+          <li><a href="https://marcanet2.impi.gob.mx/" target="_blank" rel="noopener">Marcanet 2.0</a>, buscador de marcas del IMPI.</li>
         </ul>
+        <p class="lab-note">Fuentes verificadas el 12 de diciembre de 2026.</p>
 
         <p class="lab-disclaimer">Esta guía es información general sobre la ley mexicana a diciembre de 2026. No es asesoría jurídica para tu caso y leerla no crea una relación abogado-cliente. Cada marca depende de sus productos, sus servicios y los registros existentes.</p>
       </article>
@@ -312,13 +331,13 @@
           <ol>
           <li><a href="#respuesta-corta">La respuesta corta</a></li>
           <li><a href="#paso-1">Define tu clase</a></li>
-          <li><a href="#paso-2">Busca en el IMPI</a></li>
+          <li><a href="#paso-2">Busca en Marcanet 2.0</a></li>
           <li><a href="#paso-3">Busca lo que se parece</a></li>
           <li><a href="#paso-4">Revisa el estado</a></li>
           <li><a href="#paso-5">Clases relacionadas</a></li>
-          <li><a href="#nombre-comercial">Nombre comercial y razón social</a></li>
+          <li><a href="#nombre-comercial">Nombre comercial, razón social y dominio</a></li>
           <li><a href="#no-aparece">Si no aparece nada</a></li>
-          <li><a href="#si-aparece">Si ya está registrada</a></li>
+          <li><a href="#si-aparece">Si aparece, qué hacer</a></li>
           <li><a href="#como-ayudamos">Cómo te ayudamos</a></li>
           <li><a href="#preguntas">Preguntas frecuentes</a></li>
           <li><a href="#fuentes">Fuentes</a></li>
