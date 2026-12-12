@@ -4,7 +4,7 @@
  * ARCHIVO GENERADO: no lo edites a mano. Se genera desde la app con
  *   node herramientas/generar-verificador-sitio.js <este archivo>
  * (repositorio TSJ_Filing_online, de docs/js/impi-viabilidad.js).
- * Huella de lo extraído: c2ea73d6546341f5
+ * Huella de lo extraído: 4950f7fd51669adb
  *
  * Sin dependencias de la app (base de datos, sincronización, cuentas, interfaz).
  * Uso:
@@ -362,6 +362,14 @@
         return lista(v).flatMap(x => String(x).split(/[^0-9]+/)).map(Number).filter(n => n >= 1 && n <= 45);
     }
 
+    // MARCia da la imagen de sus resultados como ruta de su sitio
+    // («/marcas/image/RM…»): se guarda completa, para pedirla directo a MARCia.
+    function imagenDeMARCia(u) {
+        const v = typeof u === 'string' ? u.trim() : '';
+        if (/^\/marcas\/[\w\/.%-]+$/.test(v) && v.indexOf('..') < 0) return 'https://marcia.impi.gob.mx' + v;
+        return /^https:\/\//i.test(v) ? v : '';
+    }
+
     function desdeMARCia(r, claseConsultada) {
         const clases = numeros(r.classes);
         if (claseConsultada && !clases.includes(Number(claseConsultada))) clases.push(Number(claseConsultada));
@@ -377,7 +385,7 @@
             tipoSolicitud: r.appType || '',
             solicitud: (r.dates && r.dates.application) || '',
             vencimiento: (r.dates && (r.dates.expiry || r.dates.cancellation)) || '',
-            imagen: typeof r.images === 'string' ? r.images : ''
+            imagen: imagenDeMARCia(r.images)
         };
     }
 
@@ -450,6 +458,113 @@
         else if (registro) estado = 'REGISTRADA';
         else estado = /OPOSICION/.test(texto) ? 'EN TRÁMITE, con oposición' : 'EN TRÁMITE';
         return { estado, vigencia, registro, ampara, amparaPorClase, presentacion: String(det['Fecha de presentación'] || '').trim() };
+    }
+
+    // ---- Marcanet 2.0 (marcanet2.impi.gob.mx) ----
+    // Desde el 31-dic-2026 el IMPI concentra sus búsquedas en Marcanet 2.0 y
+    // retira Marcanet y MARCia. El proxy entrega cada resultado compacto:
+    // { t, a, e, registro, clases, denominacion, estatus, vigencia,
+    //   presentacion, registroFecha, tipoSolicitud, titulares, puntaje }.
+    // Un expediente se identifica por tipo, año y número (t, a, e).
+
+    function claveMcn2(r) {
+        return r && r.e ? [Number(r.t) || 1, Number(r.a) || 0, Number(r.e)].join('-') : '';
+    }
+
+    /** "2036-07-15" o "2036-07-15T00:00:00" → "15/07/2036" */
+    function fechaDeIso(t) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || ''));
+        return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+    }
+
+    // Una renovación tarda: si la vigencia terminó hace menos de esto y
+    // Marcanet 2.0 dice "En trámite", puede ser la renovación en curso.
+    const RENOVACION_EN_CURSO = 2 * 365 * 864e5;
+    // Una solicitud sin resolver en este tiempo puede haberse abandonado; en
+    // el doble, casi seguro se abandonó o se negó (Marcanet 2.0 no lo refleja
+    // en las solicitudes viejas: sigue diciendo "En trámite").
+    const TRAMITE_VIEJO = 3 * 365 * 864e5;
+    const TRAMITE_MUY_VIEJO = 5 * 365 * 864e5;
+
+    /**
+     * El estatus de un resultado de Marcanet 2.0, y si es definitivo. Su campo
+     * «Estatus» se queda atrás: dice "En trámite" de marcas registradas hace
+     * décadas (BIMBO, reg. 46460, vigente hasta 2033) y de otras ya
+     * registradas este año. Lo que manda es el número de registro y su
+     * vigencia. Sin registro, "Terminado" es una solicitud que acabó sin
+     * registro (abandonada, negada o desistida); "En trámite" puede ser vieja
+     * y abandonada, así que no es definitivo: la Gaceta puede corregirlo.
+     * → { estado, definitivo }
+     */
+    function estadoMcn2(r, ahora) {
+        const e = normalizarMarca(r && r.estatus);
+        const vigencia = fechaDeIso(r && r.vigencia);
+        if (Number(r && r.registro) > 0) {
+            const fin = fechaIMPI(r.vigencia);
+            if (!vigencia) return { estado: 'REGISTRADA', definitivo: true };
+            if (fin >= ahora) {
+                return { estado: 'REGISTRADA, vigente hasta ' + vigencia + (/TERMINAD/.test(e) ? ' (Marcanet la marca como terminada: confírmalo)' : ''), definitivo: true };
+            }
+            const renovando = /TRAMITE/.test(e) && ahora - fin < RENOVACION_EN_CURSO;
+            return { estado: 'REGISTRADA, vigencia terminada el ' + vigencia + (renovando ? ' (Marcanet la muestra en trámite: puede estar renovándose)' : ''), definitivo: !renovando };
+        }
+        if (/TERMINAD/.test(e)) return { estado: 'CONCLUIDA SIN REGISTRO', definitivo: true };
+        if (/CONCEDID/.test(e)) return { estado: 'CONCEDIDA', definitivo: false };
+        if (/TRAMITE/.test(e)) return { estado: 'EN TRÁMITE', definitivo: false };
+        return { estado: String((r && r.estatus) || '').trim().toUpperCase(), definitivo: false };
+    }
+
+    /**
+     * Un resultado de Marcanet 2.0 en la forma común. `det` es lo que dijo su
+     * consulta de estatus (result-details), si se hizo: completa lo que la
+     * búsqueda fonética no trae.
+     */
+    function desdeMarcanet2(r, ahora, det) {
+        const x = Object.assign({}, r);
+        if (det) for (const k of Object.keys(det)) if (det[k] != null && det[k] !== '' && !(Array.isArray(det[k]) && !det[k].length)) x[k] = det[k];
+        const conEstatus = x.estatus != null || Number(x.registro) > 0;
+        const s = conEstatus ? estadoMcn2(x, ahora != null ? ahora : Date.now()) : { estado: '', definitivo: false };
+        return {
+            fuentes: ['Marcanet'],
+            id: null,
+            clave: claveMcn2(x),
+            titulo: String(x.denominacion || '').trim(),
+            expediente: x.e ? String(x.e) : '',
+            registro: Number(x.registro) > 0 ? String(x.registro) : '',
+            estado: s.estado,
+            titulares: lista(x.titulares).map(t => String(t).replace(/\s+/g, ' ').trim()).filter(Boolean),
+            // Marcanet 2.0 a veces repite las clases («2 5 29 30 2 5 29 30 46»).
+            clases: Array.from(new Set(numeros(x.clases))),
+            tipoSolicitud: x.tipoSolicitud || '',
+            solicitud: fechaDeIso(x.presentacion),
+            vencimiento: fechaDeIso(x.vigencia),
+            imagen: '',
+            conEstatus,
+            conDetalle: s.definitivo
+        };
+    }
+
+    /**
+     * Los antecedentes que llegaron sin estatus (los de la fonética) y no se
+     * descartaron, para pedirlo en lote. Primero los más graves.
+     */
+    function aConsultarEstatusMcn2(rep, max, ya) {
+        const pedidas = new Set(ya || []);
+        return rep.antecedentes.filter(a => !a.descartado && !a.conEstatus && a.clave && !pedidas.has(a.clave))
+            .slice(0, max || 100).map(a => a.clave);
+    }
+
+    /** Los de riesgo alto y medio cuya ficha (lo que ampara por clase) falta. */
+    function aConsultarExpedientesMcn2(rep, max, ya) {
+        const pedidas = new Set(ya || []);
+        return rep.antecedentes.filter(a => (a.riesgo === 'alto' || a.riesgo === 'medio') && a.clave && !pedidas.has(a.clave))
+            .slice(0, max || 8).map(a => a.clave);
+    }
+
+    /** "1-1985-349809" → { t: 1, a: 1985, e: 349809 } */
+    function claveDeTexto(c) {
+        const [t, a, e] = String(c || '').split('-').map(Number);
+        return { t, a, e };
     }
 
     /**
@@ -589,7 +704,7 @@
                 for (const c of a.clases) if (!previo.clases.includes(c)) previo.clases.push(c);
                 for (const f of a.fuentes) if (!previo.fuentes.includes(f)) previo.fuentes.push(f);
                 for (const t of a.titulares) if (!previo.titulares.some(x => claveTitular(x) === claveTitular(t))) previo.titulares.push(t);
-                for (const campo of ['id', 'expediente', 'registro', 'estado', 'tipoSolicitud', 'solicitud', 'vencimiento', 'imagen', 'enlace']) {
+                for (const campo of ['id', 'expediente', 'registro', 'estado', 'tipoSolicitud', 'solicitud', 'vencimiento', 'imagen', 'enlace', 'clave', 'conEstatus', 'conDetalle']) {
                     if (!previo[campo] && a[campo]) previo[campo] = a[campo];
                 }
             }
@@ -656,12 +771,16 @@
             riesgo = 'bajo';
             motivos.push(sim.puntaje >= 95 ? 'Igual, pero en otra clase: por sí sola no impide el registro' : 'En otra clase');
         }
+        // Una solicitud de hace más de cinco años que sigue «en trámite» sin
+        // registro casi seguro ya no existe: se revisa, pero no como alto.
+        if (ant.tramiteViejo && situacion === 'tramite' && riesgo === 'alto') riesgo = 'medio';
         if (riesgo !== 'bajo' || sim.puntaje >= 75) motivos.unshift(sim.detalle + ' (' + sim.puntaje + '%)');
-        if (situacion === 'tramite') motivos.push('Está en trámite: si se concede, tendrá prioridad sobre la tuya');
+        if (situacion === 'tramite' && !ant.tramiteViejo) motivos.push('Está en trámite: si se concede, tendrá prioridad sobre la tuya');
         if (situacion === 'desconocida' && riesgo !== 'bajo') motivos.push('Sin estatus en la fuente: se trató como vigente');
         if (vencida && !sinRenovar) motivos.push('Su vigencia reportada terminó el ' + ant.vencimiento + ': confirma si se renovó (hay seis meses de gracia)');
         if (renovadaEnGaceta) motivos.push('Se renovó (Gaceta del ' + renovacion.fecha + ')');
-        if (ant.clasesAntes) motivos.push('Clase según su ficha en MARCia (la búsqueda' + (ant.fuentes.includes('MARCia') ? '' : ' de Marcanet') + ' mostraba ' + ant.clasesAntes + ')');
+        if (ant.clasesAntes && ant.fichaMcn2) motivos.push('Clase según su expediente en Marcanet (la búsqueda mostraba ' + ant.clasesAntes + ')');
+        else if (ant.clasesAntes) motivos.push('Clase según su ficha en MARCia (la búsqueda' + (ant.fuentes.includes('MARCia') ? '' : ' de Marcanet') + ' mostraba ' + ant.clasesAntes + ')');
         for (const aviso of ant.avisos || []) motivos.push(aviso);
         // Lo que se dedujo de la Gaceta, sin ficha de Marcanet, conviene confirmarlo.
         const deduccion = !ant.conDetalle && (ant.segunGaceta || (sinRenovar && conGaceta) || renovadaEnGaceta);
@@ -721,9 +840,77 @@
             obs.push({ nivel: 'medio', texto: 'Letras o números aislados tienen poca distintividad; conviene acompañarlos de otros elementos o de un diseño.' });
         }
         if (entrada.tipo && entrada.tipo !== 'nominativa') {
-            obs.push({ nivel: 'info', texto: 'El estudio compara solo la parte en palabras. Para el diseño haz también la búsqueda por imagen en MARCia.' });
+            obs.push({ nivel: 'info', texto: entrada.conLogotipo
+                ? 'El parecido y el riesgo se calculan solo con la parte en palabras. Los logotipos parecidos se buscaron aparte, por imagen, y se listan sin calificar.'
+                : 'El estudio compara solo la parte en palabras. Para el diseño haz también la búsqueda por imagen en MARCia (o agrega el logotipo al estudio).' });
         }
         return obs;
+    }
+
+    // ---- El logotipo ----
+
+    // Por cada clase del estudio, los primeros que da MARCia en su búsqueda
+    // por imagen (los ordena del más parecido al menos parecido).
+    const LOGO_POR_CLASE = 12;
+
+    /** dd/mm/aaaa (MARCia a veces sin ceros: 13/8/2020) → aaaa-mm-dd, o ''. */
+    function fechaIsoMARCia(t) {
+        const m = String(t || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        return m ? m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '';
+    }
+
+    /**
+     * Lo que encontró la búsqueda por imagen, una vez por marca: en qué lugar
+     * la puso MARCia (el mejor, si salió en varias clases del estudio) y en qué
+     * clases. MARCia no mide el parecido, así que aquí no se califica: solo se
+     * ordena como ella. crudo.logotipo: { ok, error, indexacion, miniatura,
+     * subida, lotes: [{ clase, total, resultados }] }. null si no hubo logotipo.
+     */
+    function resumenLogotipo(c) {
+        if (!c) return null;
+        const marcas = [];
+        for (const lote of c.lotes || []) {
+            const clase = Number(lote.clase) || null;
+            (lote.resultados || []).slice(0, LOGO_POR_CLASE).forEach((r, i) => {
+                const m = desdeMARCia(r || {}, null);
+                const clave = m.id || m.expediente || m.registro || normalizarMarca(m.titulo);
+                if (!clave) return;
+                const ya = marcas.find(x => x.clave === clave);
+                if (ya) {
+                    if (clase && !ya.clases.includes(clase)) ya.clases.push(clase);
+                    ya.lugar = Math.min(ya.lugar, i + 1);
+                    return;
+                }
+                marcas.push({
+                    clave, id: m.id, titulo: m.titulo, expediente: m.expediente, registro: m.registro, estado: m.estado,
+                    situacion: situacionDe(m.estado), titulares: m.titulares, solicitud: m.solicitud, imagen: m.imagen,
+                    clases: clase ? [clase] : [], lugar: i + 1
+                });
+            });
+        }
+        // Los más parecidos primero; a igual lugar, los que siguen vivos.
+        const peso = { vigente: 0, tramite: 1, desconocida: 2, inactiva: 3 };
+        marcas.sort((a, b) => a.lugar - b.lugar || peso[a.situacion] - peso[b.situacion] || a.titulo.localeCompare(b.titulo, 'es'));
+        const fechas = marcas.map(m => fechaIsoMARCia(m.solicitud)).filter(Boolean).sort();
+        const ultima = fechas.length ? fechas[fechas.length - 1] : '';
+        return {
+            ok: !!c.ok,
+            error: c.error || '',
+            indexacion: c.indexacion || null,
+            miniatura: typeof c.miniatura === 'string' && /^data:image\/(png|jpeg);base64,/.test(c.miniatura) ? c.miniatura : '',
+            porClase: (c.lotes || []).map(l => ({ clase: Number(l.clase), total: l.total || 0 })),
+            marcas: marcas.map(({ clave, ...m }) => m),
+            masReciente: ultima ? ultima.slice(8, 10) + '/' + ultima.slice(5, 7) + '/' + ultima.slice(0, 4) : ''
+        };
+    }
+
+    /** El aviso sobre el índice de imágenes de MARCia, para el reporte y el PDF. */
+    function avisoIndiceLogotipo(L) {
+        if (!L) return '';
+        return (L.indexacion ? 'MARCia declara como su última indexación el «' + L.indexacion + '»' +
+                (L.masReciente ? ' y, entre estos resultados, la solicitud más reciente es del ' + L.masReciente : '') + '. '
+            : L.masReciente ? 'Entre estos resultados, la solicitud más reciente es del ' + L.masReciente + '. ' : '') +
+            'Las solicitudes más recientes podrían no estar en su búsqueda por imagen.';
     }
 
     // ---- El dictamen ----
@@ -866,9 +1053,13 @@
         const brutos = [];
         for (const lote of crudo.marcia || []) for (const r of lote.resultados || []) brutos.push(desdeMARCia(r, lote.clase));
         for (const lote of crudo.marcanet || []) for (const r of lote.resultados || []) brutos.push(desdeMarcanet(r));
+        // Marcanet 2.0: con el estatus que se pidió aparte para los de la fonética.
+        const estatusMcn2 = crudo.estatusMcn2 || {};
+        for (const lote of crudo.marcanet2 || []) for (const r of lote.resultados || []) brutos.push(desdeMarcanet2(r, ahora, estatusMcn2[claveMcn2(r)]));
 
         const detalles = crudo.detalles || {};
         const fichasMARCia = crudo.fichasMARCia || {};
+        const expedientesMcn2 = crudo.expedientesMcn2 || {};
         const digitos = v => String(v || '').replace(/\D/g, '');
         const historial = (crudo.sigaHistorial || []).map(desdeSIGA);
         const usadas = new Set();
@@ -893,6 +1084,35 @@
             return { ...a, id: a.id || f.id || null, estado: a.estado || f.estado, clases: f.clases.slice(),
                 clasesAntes: antes && antes !== f.clases.join(', ') ? antes : '',
                 ampara: ampara || (f.productos.some(p => clasesQueImportan.includes(p.clase)) ? a.ampara : ''), avisos: avisosDeFicha(f), conFichaMARCia: true };
+        }).map(a => {
+            // La clase y lo que ampara, de su expediente en Marcanet 2.0: la
+            // búsqueda puede mostrar clases de la clasificación anterior.
+            const x = a.clave && expedientesMcn2[a.clave];
+            if (!x) return a;
+            const clases = Array.from(new Set((x.productos || []).map(p => p.clase))).sort((p, q) => p - q);
+            const antes = a.clases.slice().sort((p, q) => p - q).join(', ');
+            const ampara = (x.productos || []).filter(p => clasesQueImportan.includes(p.clase)).map(p => p.clase + ': ' + p.texto).join(' · ');
+            const avisos = (a.avisos || []).slice();
+            let estado = a.estado, conDetalle = a.conDetalle;
+            if (!a.conEstatus && Number(x.registro) > 0) {
+                const s2 = estadoMcn2({ registro: x.registro, vigencia: x.vigencia, estatus: null }, ahora);
+                estado = s2.estado; conDetalle = s2.definitivo;
+            }
+            // Una solicitud "en trámite" de hace años casi siempre se abandonó,
+            // pero Marcanet 2.0 no siempre lo refleja.
+            const presentada = fechaIMPI(x.presentacion);
+            const sinResolver = situacionDe(estado) === 'tramite' && !(Number(x.registro) > 0) && presentada != null ? ahora - presentada : 0;
+            const tramiteViejo = sinResolver > TRAMITE_MUY_VIEJO;
+            if (tramiteViejo) {
+                avisos.push('Marcanet la muestra en trámite desde ' + fechaDeIso(x.presentacion) + ', sin registro: lo más probable es que se haya abandonado o negado, ' +
+                    'por eso no cuenta como riesgo alto; confírmalo en su expediente');
+            } else if (sinResolver > TRAMITE_VIEJO) {
+                avisos.push('Marcanet la muestra en trámite desde ' + fechaDeIso(x.presentacion) + ': puede estar abandonada; confírmalo en su expediente');
+            }
+            return { ...a, estado, conDetalle, tramiteViejo, clases: clases.length ? clases : a.clases,
+                clasesAntes: clases.length && antes && antes !== clases.join(', ') ? antes : '',
+                ampara, avisos, fichaMcn2: true, solicitud: a.solicitud || fechaDeIso(x.presentacion),
+                vencimiento: a.vencimiento || fechaDeIso(x.vigencia), registro: a.registro || (Number(x.registro) > 0 ? String(x.registro) : '') };
         }).map(a => {
             // Lo que SIGA publicó de los antecedentes principales (se buscaron
             // por su nombre): se pega a cada uno por su expediente o su registro.
@@ -939,11 +1159,19 @@
         const obsAlto = observaciones.some(o => o.nivel === 'alto');
         const obsMedio = observaciones.some(o => o.nivel === 'medio');
 
+        // SIGA solo ve la Gaceta: sin ninguna búsqueda de marcas (MARCia o
+        // Marcanet) no se puede decir que no hay antecedentes.
+        const buscadoras = fuentes.filter(f => f.nombre !== 'SIGA');
+        const sinBusqueda = buscadoras.length > 0 && !buscadoras.some(f => f.ok || f.parcial);
         let nivel, titulo, resumen;
         if (!respondieron.length) {
             nivel = 'incompleta';
             titulo = 'No se pudo concluir';
             resumen = 'Ninguna fuente del IMPI respondió. Repite el estudio en unos minutos.';
+        } else if (sinBusqueda && !conteo.alto && !obsAlto) {
+            nivel = 'incompleta';
+            titulo = 'No se pudo concluir';
+            resumen = 'La búsqueda de marcas del IMPI (' + buscadoras.map(f => f.nombre).join(' y ') + ') no respondió: sin ella no se puede descartar que haya marcas parecidas. Repite el estudio en unos minutos.';
         } else if (conteo.alto || obsAlto) {
             nivel = 'baja';
             titulo = 'Viabilidad baja';
@@ -962,7 +1190,7 @@
             resumen = 'No se encontraron antecedentes que impidan el registro en las clases solicitadas.';
         }
         const parcial = fallaron.length > 0 && respondieron.length > 0;
-        if (parcial) resumen += ' Ojo: ' + queFalto(fuentes) + '; el resultado es parcial.';
+        if (parcial && nivel !== 'incompleta') resumen += ' Ojo: ' + queFalto(fuentes) + '; el resultado es parcial.';
 
         const reporte = {
             fecha: new Date(ahora).toISOString(),
@@ -972,10 +1200,14 @@
             dictamen: { nivel, titulo, resumen, parcial },
             fichas: crudo.fichas || null,
             fichasMARCia: crudo.fichasM || null,
+            estatusMcn2: crudo.estatusM2 || null,
             conteo, fuentes, observaciones, antecedentes, publicaciones,
             // Todo lo que SIGA devolvió, como punto de partida si se vigila la
             // denominación: lo ya visto no debe llegar luego como novedad.
-            fichasSIGA: (crudo.siga || []).map(f => f.fichaId).filter(x => x != null).sort()
+            fichasSIGA: (crudo.siga || []).map(f => f.fichaId).filter(x => x != null).sort(),
+            // La búsqueda por imagen, si se hizo con un logotipo. No entra en el
+            // dictamen: MARCia no dice cuánto se parecen.
+            logotipo: resumenLogotipo(crudo.logotipo)
         };
         reporte.recomendaciones = recomendaciones(reporte);
         return reporte;
@@ -1040,8 +1272,17 @@
         if (rep.observaciones.some(o => o.nivel !== 'info' && /describe|descriptivas/.test(o.texto))) {
             r.push('Refuerza la parte distintiva de la marca; la parte descriptiva no se protege.');
         }
-        if (rep.entrada.tipo && rep.entrada.tipo !== 'nominativa') {
-            r.push('Haz la búsqueda figurativa (por imagen) en MARCia para el diseño de la marca.');
+        const L = rep.logotipo;
+        if (L && L.ok) {
+            r.push((L.marcas.length
+                ? 'Revisa a ojo los ' + L.marcas.length + ' logotipo' + (L.marcas.length === 1 ? '' : 's') + ' que MARCia puso como más parecidos al tuyo en tus clases: los ordena por parecido, pero no dice cuánto se parecen, y el estudio no los califica.'
+                : 'La búsqueda por imagen no devolvió logotipos en tus clases.') +
+                ' Complementa con una búsqueda por los códigos de Viena de tu diseño: ' + avisoIndiceLogotipo(L).replace(/\.$/, '') + '.');
+        } else if (L) {
+            r.push('La búsqueda del logotipo por imagen no respondió' + (L.error ? ' (' + L.error + ')' : '') +
+                ': usa «Reintentar lo que faltó» o búscalo en la pestaña MARCia antes de presentar.');
+        } else if (rep.entrada.tipo && rep.entrada.tipo !== 'nominativa') {
+            r.push('Haz la búsqueda figurativa (por imagen) en MARCia para el diseño de la marca, o agrega el logotipo al estudio.');
         }
         if (rep.dictamen.parcial) {
             const falto = queFalto(rep.fuentes);
@@ -1111,6 +1352,18 @@
                     (a.gaceta && a.gaceta.length ? ' En Gaceta: ' + historialTexto(a) + '.' : ''));
             }
         }
+        const L = rep.logotipo;
+        if (L) {
+            lineas.push('', 'LOGOTIPOS PARECIDOS (MARCia, búsqueda por imagen; sin calificar)');
+            if (!L.ok) lineas.push('• La búsqueda por imagen no respondió' + (L.error ? ': ' + L.error : '') + '.');
+            else if (!L.marcas.length) lineas.push('• MARCia no devolvió logotipos en las clases del estudio.');
+            for (const m of (L.ok ? L.marcas : []).slice(0, 15)) {
+                lineas.push('• ' + m.lugar + '.º en MARCia: ' + (m.titulo || 'Sin denominación') + ' — clase ' + (m.clases.join(', ') || '¿?') +
+                    (m.registro ? ', Reg. ' + m.registro : m.expediente ? ', Exp. ' + m.expediente : '') +
+                    (m.estado ? ', ' + m.estado : '') + (m.titulares.length ? ', ' + m.titulares[0] : '') + '.');
+            }
+            if (L.ok) lineas.push('  ' + avisoIndiceLogotipo(L));
+        }
         lineas.push('', 'RECOMENDACIONES');
         for (const r of rep.recomendaciones) lineas.push('• ' + r);
         lineas.push('', 'AVISO: ' + AVISO_VIABILIDAD);
@@ -1122,7 +1375,9 @@
         situacionDe, mismoTitular, palabrasDistintivas, observacionesRegistrabilidad, desdeMARCia, desdeMarcanet,
         desdeSIGA, consolidar, evaluarAntecedente, analizar, recomendaciones, resumenTexto, fechaIMPI,
         leerDetalleMarcanet, variantesComodin, aConsultarDetalle, nombresParaGaceta, etiquetaGaceta, historialTexto,
-        leerFichaMARCia, avisosDeFicha, agruparMarcas, aConsultarMARCia, aConsultarFechas, nombreDe, claveTitular
+        leerFichaMARCia, avisosDeFicha, agruparMarcas, aConsultarMARCia, aConsultarFechas, nombreDe, claveTitular,
+        desdeMarcanet2, estadoMcn2, claveMcn2, fechaDeIso, aConsultarEstatusMcn2, aConsultarExpedientesMcn2, claveDeTexto,
+        LOGO_POR_CLASE, resumenLogotipo, avisoIndiceLogotipo, imagenDeMARCia
     };
 
 
@@ -1270,6 +1525,53 @@
         fuente.ok = alguna && !fuente.fallidas;
         fuente.parcial = alguna && fuente.fallidas > 0;
         if (fuente.parcial) fuente.error = fuente.fallidas + ' de ' + fuente.consultas + ' búsquedas fallaron (' + fuente.error + ')';
+    }
+
+    /**
+     * El logotipo en MARCia: se sube (impi-search.js lo sube y da el recorte
+     * que propone MARCia), se busca por imagen y se leen, en cada clase del
+     * estudio, los primeros LOGO_POR_CLASE (MARCia los da del más parecido al
+     * menos parecido). Si falla, se repite una vez con una sesión nueva.
+     */
+    async function consultarLogotipo(entrada, crudo, logo) {
+        const c = crudo.logotipo = { ok: false, error: '', indexacion: null, miniatura: logo.miniatura || '', subida: null, lotes: [] };
+        const intento = async () => {
+            const sesion = await global.proxyFetch('/marcia/csrf');
+            if (sesion && sesion.indexacion) c.indexacion = String(sesion.indexacion).slice(0, 40);
+            const subido = await global.subirLogotipoMARCia(logo.blob);
+            c.subida = subido.subida;
+            const registro = await global.proxyFetch('/marcia/search', {
+                method: 'POST', body: JSON.stringify({ _type: 'Search$Quick', query: '', images: subido.images })
+            });
+            const lotes = [];
+            for (const clase of entrada.clases) {
+                const r = await global.proxyFetch('/marcia/results', {
+                    method: 'POST',
+                    body: JSON.stringify({ searchId: registro.id, pageSize: LOGO_POR_CLASE, pageNumber: 0, statusFilter: [], viennaCodeFilter: [], niceClassFilter: [String(clase)] })
+                });
+                lotes.push({ clase, total: r.totalResults || 0, resultados: (r.resultPage || []).slice(0, LOGO_POR_CLASE) });
+            }
+            return lotes;
+        };
+        try {
+            if (typeof global.subirLogotipoMARCia !== 'function') throw new Error('la búsqueda por logotipo no está disponible');
+            let lotes;
+            try {
+                lotes = await intento();
+            } catch (e) {
+                if (esLimite(e)) throw e;
+                marcar('m-logo', 'espera', 'falló; se repite en 2 s');
+                await esperar(2000);
+                lotes = await intento();
+            }
+            c.lotes = lotes;
+            c.ok = true;
+            const n = lotes.reduce((t, l) => t + l.resultados.length, 0);
+            marcar('m-logo', 'ok', n + ' para revisar a ojo');
+        } catch (e) {
+            c.error = /JSON/.test(e.message) ? 'MARCia respondió vacío' : e.message;
+            marcar('m-logo', 'error', c.error);
+        }
     }
 
     // El proxy guarda una sesión con Marcanet por navegador. Si esa sesión se
@@ -1535,12 +1837,191 @@
      * si no se leyó ninguna (señal de que la sesión se atoró). Una ficha
      * suelta que no se deja leer no se arregla reintentando.
      */
-    function faltantes(rep) {
+    function faltantes(rep, conImagen) {
         if (!rep) return [];
         const f = rep.fuentes.filter(x => !x.ok).map(x => x.nombre);
         if (rep.fichas && rep.fichas.pedidas && !rep.fichas.leidas) f.push('fichas');
         if (rep.fichasMARCia && rep.fichasMARCia.pedidas && !rep.fichasMARCia.leidas) f.push('fichas-marcia');
+        // El estatus de Marcanet 2.0 que se pidió y no llegó (sin él, lo de la fonética se trata como vigente).
+        if (rep.estatusMcn2 && rep.estatusMcn2.fallidos && !rep.estatusMcn2.leidos) f.push('estatus');
+        // El logotipo solo se puede volver a buscar si su imagen sigue a la mano
+        // (conImagen): no se guarda con el estudio.
+        if (rep.logotipo && !rep.logotipo.ok && conImagen) f.push('logotipo');
         return f;
+    }
+
+    // ---- El estudio con Marcanet 2.0 ----
+    // Desde el 31-dic-2026 el IMPI retira MARCia y Marcanet; sus búsquedas se
+    // concentran en Marcanet 2.0. Aquí: la fonética en las clases del estudio
+    // y sus relacionadas, la casi idéntica en todas las clases, la que contiene
+    // la denominación y la de cada palabra distintiva; luego el estatus de lo
+    // que la fonética trajo sin él y la ficha (lo que ampara) de los
+    // antecedentes principales. SIGA sigue igual.
+
+    const MCN2_UMBRAL = 75;          // el que usa la página de Marcanet 2.0
+    const MCN2_UMBRAL_TODAS = 90;    // en todas las clases, solo las casi iguales
+    const MCN2_LOTE_ESTATUS = 50;    // claves por consulta de estatus
+    const MCN2_MAX_ESTATUS = 100;
+    const MCN2_MAX_FICHAS = 12;
+
+    /** Una ruta /marcanet2/…; un tropiezo de red se repite una vez, el límite del plan no. */
+    async function pedirMcn2(ruta, cuerpo) {
+        const pedir = () => global.proxyFetch('/marcanet2/' + ruta, { method: 'POST', body: JSON.stringify(cuerpo) });
+        try {
+            return await pedir();
+        } catch (e) {
+            if (esLimite(e)) throw e;
+            await esperar(1500);
+            return pedir();
+        }
+    }
+
+    function busquedasMcn2(entrada, plan) {
+        const clases = entrada.clases.concat(clasesRelacionadas(entrada.clases));
+        return [
+            { id: 'mcn2-fonetica', texto: 'Marcanet: marcas que suenan parecido, en tus clases y las relacionadas', ruta: 'fonetica',
+                cuerpo: { denominacion: entrada.denominacion, clases, umbral: MCN2_UMBRAL } },
+            { id: 'mcn2-contiene', texto: 'Marcanet: marcas que contienen la denominación', ruta: 'simple',
+                cuerpo: { texto: entrada.denominacion, clases } },
+            { id: 'mcn2-todas', texto: 'Marcanet: casi iguales en todas las clases', ruta: 'fonetica',
+                cuerpo: { denominacion: entrada.denominacion, clases: [], umbral: MCN2_UMBRAL_TODAS } }
+        ].concat(plan.distintivas.map((w, i) => ({ id: 'mcn2-palabra-' + i, texto: 'Marcanet: la palabra «' + w + '»', ruta: 'simple',
+            cuerpo: { texto: w, clases, paginas: 2 } })));
+    }
+
+    function pasosDeMarcanet2(entrada, plan) {
+        busquedasMcn2(entrada, plan).forEach(b => paso(b.id, b.texto));
+    }
+
+    /**
+     * Las búsquedas de Marcanet 2.0, en paralelo. Si solo responden algunas, la
+     * fuente queda «a medias» y el reporte lo dice; si no responde ninguna, el
+     * dictamen es «No se pudo concluir».
+     */
+    async function consultarMarcanet2(entrada, crudo, plan) {
+        const fuente = crudo.fuentes.Marcanet = { ok: false, parcial: false, total: 0, error: '' };
+        crudo.marcanet2 = [];
+        const busquedas = busquedasMcn2(entrada, plan);
+        const errores = [];
+        let limite = null;
+        await Promise.all(busquedas.map(async (b) => {
+            try {
+                const data = await pedirMcn2(b.ruta, b.cuerpo);
+                if (!data || data.error || !Array.isArray(data.results)) throw new Error((data && data.error) || 'respondió sin resultados legibles');
+                crudo.marcanet2.push({ busqueda: b.id, resultados: data.results });
+                const n = data.results.length;
+                marcar(b.id, 'ok', n + ' resultado' + (n === 1 ? '' : 's') + (data.total > n ? ' (los ' + n + ' más cercanos de ' + data.total + ')' : ''));
+            } catch (e) {
+                if (esLimite(e)) limite = e;
+                errores.push(e.message);
+                marcar(b.id, 'error', e.message);
+            }
+        }));
+        if (limite) throw limite;
+        const respondieron = crudo.marcanet2.length;
+        fuente.total = new Set(crudo.marcanet2.flatMap(l => l.resultados.map(claveMcn2))).size;
+        fuente.ok = respondieron === busquedas.length;
+        fuente.parcial = respondieron > 0 && !fuente.ok;
+        fuente.error = fuente.ok ? '' : errores[0] || '';
+    }
+
+    /** El estatus de lo que la fonética trajo sin él, en lotes. Devuelve cuántos se leyeron. */
+    async function consultarEstatusMcn2(claves, crudo) {
+        crudo.estatusMcn2 = crudo.estatusMcn2 || {};
+        crudo.estatusConsultados = crudo.estatusConsultados || [];
+        let leidos = 0, fallidos = 0;
+        for (let i = 0; i < claves.length; i += MCN2_LOTE_ESTATUS) {
+            const lote = claves.slice(i, i + MCN2_LOTE_ESTATUS);
+            try {
+                const data = await pedirMcn2('detalles', { claves: lote.map(claveDeTexto) });
+                if (!data || data.error || !Array.isArray(data.results)) throw new Error((data && data.error) || 'sin respuesta');
+                for (const r of data.results) { const k = claveMcn2(r); if (k) { crudo.estatusMcn2[k] = r; leidos++; } }
+                // Lo que se preguntó y no vino no se vuelve a preguntar.
+                crudo.estatusConsultados = Array.from(new Set(crudo.estatusConsultados.concat(lote)));
+            } catch (e) {
+                if (esLimite(e)) throw e;
+                fallidos += lote.length;
+            }
+            marcar('mcn2-estatus', 'espera', leidos + ' de ' + claves.length);
+        }
+        const pedidos = (crudo.estatusM2 && crudo.estatusM2.pedidos || 0) + claves.length;
+        crudo.estatusM2 = { pedidos, leidos: Object.keys(crudo.estatusMcn2).length, fallidos };
+        marcar('mcn2-estatus', leidos ? 'ok' : 'error', leidos + ' de ' + claves.length + (leidos ? '' : ': no respondió'));
+        return leidos;
+    }
+
+    /** La ficha de cada antecedente principal: lo que ampara, clase por clase. */
+    async function consultarFichasMcn2(claves, crudo, idPaso) {
+        idPaso = idPaso || 'mcn2-fichas';
+        crudo.expedientesMcn2 = crudo.expedientesMcn2 || {};
+        // Respondidas (con ficha o sin ella) y las que fallaron, que se pueden reintentar.
+        crudo.fichasPedidasMcn2 = crudo.fichasPedidasMcn2 || [];
+        const fallidas = new Set(crudo.fichasFallidasMcn2 || []);
+        let leidas = 0;
+        // De cuatro en cuatro, para no saturar al IMPI.
+        for (let i = 0; i < claves.length; i += 4) {
+            await Promise.all(claves.slice(i, i + 4).map(async (k) => {
+                try {
+                    const data = await pedirMcn2('expediente', claveDeTexto(k));
+                    if (data && data.expediente && (data.expediente.productos || []).length) {
+                        crudo.expedientesMcn2[k] = data.expediente;
+                        leidas++;
+                    }
+                    fallidas.delete(k);
+                    if (!crudo.fichasPedidasMcn2.includes(k)) crudo.fichasPedidasMcn2.push(k);
+                } catch (e) {
+                    if (esLimite(e)) throw e;
+                    fallidas.add(k);
+                }
+            }));
+            marcar(idPaso, 'espera', leidas + ' de ' + claves.length);
+        }
+        crudo.fichasFallidasMcn2 = Array.from(fallidas);
+        // «Leídas» son las que respondieron, con ficha o sin ella: solo si no
+        // respondió ninguna hay algo que reintentar.
+        crudo.fichas = { pedidas: crudo.fichasPedidasMcn2.length + fallidas.size, leidas: crudo.fichasPedidasMcn2.length };
+        marcar(idPaso, leidas ? 'ok' : 'error', leidas + ' de ' + claves.length + (leidas ? '' : ': no respondió'));
+        return leidas;
+    }
+
+    /**
+     * Lo que sigue a las búsquedas de Marcanet 2.0: el estatus de lo que llegó
+     * sin él, la ficha de los antecedentes principales y su historial en la
+     * Gaceta. Sirve igual para el estudio y para reintentar lo que faltó: lo
+     * que ya se tiene no se vuelve a pedir.
+     */
+    async function completarMcn2(entrada, crudo) {
+        crudo.fuentes = { Marcanet: crudo.fuentes.Marcanet, SIGA: crudo.fuentes.SIGA };
+        let rep = analizar(entrada, crudo, Date.now());
+        const sinEstatus = aConsultarEstatusMcn2(rep, MCN2_MAX_ESTATUS, crudo.estatusConsultados);
+        if (sinEstatus.length) {
+            paso('mcn2-estatus', 'Marcanet: estatus y vigencia de ' + sinEstatus.length + ' antecedente' + (sinEstatus.length === 1 ? '' : 's'));
+            await consultarEstatusMcn2(sinEstatus, crudo);
+            rep = analizar(entrada, crudo, Date.now());
+        }
+        const principales = aConsultarExpedientesMcn2(rep, MCN2_MAX_FICHAS, crudo.fichasPedidasMcn2);
+        if (principales.length) {
+            paso('mcn2-fichas', 'Marcanet: clase y productos de los ' + principales.length + ' antecedentes principales');
+            if (await consultarFichasMcn2(principales, crudo) || crudo.fichas.leidas) {
+                rep = analizar(entrada, crudo, Date.now());
+                // Con su ficha, alguno puede cambiar de clase y subir a alto o medio: el suyo también.
+                const subieron = aConsultarExpedientesMcn2(rep, MCN2_MAX_FICHAS, crudo.fichasPedidasMcn2.concat(crudo.fichasFallidasMcn2 || []));
+                if (subieron.length) {
+                    paso('mcn2-fichas-nuevos', 'Marcanet: ficha de ' + subieron.length + ' que subieron de riesgo');
+                    await consultarFichasMcn2(subieron, crudo, 'mcn2-fichas-nuevos');
+                    rep = analizar(entrada, crudo, Date.now());
+                }
+            }
+        }
+        const nombres = nombresParaGaceta(rep, 3).filter(n => !(crudo.sigaNombres || []).includes(n));
+        if (nombres.length) {
+            paso('siga-historial', 'SIGA: historial en Gaceta de ' + nombres.map(n => '«' + n + '»').join(', '));
+            const h = await consultarHistorialSIGA(nombres);
+            crudo.sigaHistorial = (crudo.sigaHistorial || []).concat(h.fichas);
+            crudo.sigaNombres = (crudo.sigaNombres || []).concat(h.buscados);
+            rep = analizar(entrada, crudo, Date.now());
+        }
+        return rep;
     }
 
 
@@ -1551,43 +2032,37 @@
         if (typeof entorno.proxyFetch !== 'function') throw new Error('Falta proxyFetch');
     }
 
-    /** El estudio completo: las tres fuentes en paralelo y luego las fichas. Igual que ejecutar() en la app, sin interfaz. */
+    /**
+     * El estudio completo con Marcanet 2.0 y SIGA: las búsquedas en paralelo y
+     * luego el estatus, las fichas y la Gaceta de los antecedentes principales.
+     */
     async function estudiar(entrada, opciones) {
         usar(opciones);
         const plan = planDeBusqueda(entrada);
-        pasosDeMARCia(plan);
-        paso('mcn', 'Marcanet: búsqueda fonética (en todas las clases)');
+        pasosDeMarcanet2(entrada, plan);
         paso('siga', 'SIGA: publicaciones en Gaceta');
-        clienteMarcanet = null;
-        const crudo = { marcia: [], marcanet: [], siga: [], fuentes: {} };
-        await Promise.all([consultarMARCia(entrada, crudo, plan.distintivas, plan.comodines), consultarMarcanet(entrada, crudo), consultarSIGA(entrada, crudo)]);
-        const reporte = await completar(entrada, crudo);
+        const crudo = { marcanet2: [], siga: [], fuentes: {} };
+        await Promise.all([consultarMarcanet2(entrada, crudo, plan), consultarSIGA(entrada, crudo)]);
+        const reporte = await completarMcn2(entrada, crudo);
         return { reporte, crudo };
     }
 
-    /** Vuelve a pedir solo lo que no respondió. Igual que reintentar() en la app, sin interfaz ni cuotas. */
+    /** Vuelve a pedir solo lo que no respondió (búsquedas, estatus o fichas). */
     async function reintentar(entrada, crudo, reporte, opciones) {
         usar(opciones);
         const falta = faltantes(reporte);
-        sesionNuevaMarcanet();
         const tareas = [];
-        if (falta.includes('MARCia')) {
-            const plan = planDeBusqueda(entrada);
-            pasosDeMARCia(plan);
-            crudo.marcia = [];
-            tareas.push(consultarMARCia(entrada, crudo, plan.distintivas, plan.comodines));
-        }
         if (falta.includes('Marcanet')) {
-            paso('mcn', 'Marcanet: búsqueda fonética (en todas las clases)');
-            crudo.marcanet = [];
-            tareas.push(consultarMarcanet(entrada, crudo));
+            const plan = planDeBusqueda(entrada);
+            pasosDeMarcanet2(entrada, plan);
+            tareas.push(consultarMarcanet2(entrada, crudo, plan));
         }
         if (falta.includes('SIGA')) {
             paso('siga', 'SIGA: publicaciones en Gaceta');
             tareas.push(consultarSIGA(entrada, crudo));
         }
         await Promise.all(tareas);
-        return { reporte: await completar(entrada, crudo), crudo };
+        return { reporte: await completarMcn2(entrada, crudo), crudo };
     }
 
     const API = Object.assign({}, Motor, { estudiar, reintentar, faltantes, planDeBusqueda });
