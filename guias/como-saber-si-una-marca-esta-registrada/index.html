@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <!--
+      BORRADOR (12-dic-2026). No indexable, fuera del sitemap y sin enlaces desde otras páginas.
+      Antes de publicar:
+        1. Revisión jurídica de Frida o Jorge: los artículos de la LFPPI (172, 173 fr. XVIII, 178, 221 y 233) se tomaron
+           del texto que ya publican las landings de marcas; no se cotejaron con el repositorio de legislación.
+        2. Confirmar que Marcanet y MARCia siguen siendo los buscadores del IMPI y lo que ofrece cada uno.
+        3. Confirmar el enlace a la LFPPI en "Fuentes" y poner la fecha de revisión jurídica en la firma.
+        4. Publicar: robots a "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+           quitar el aviso .lab-borrador, agregar la URL a sitemap.xml y enlazarla desde las dos landings de marcas.
+    -->
+    <!-- Analítica solo en el sitio publicado y con visitantes reales: las pruebas locales y los navegadores automatizados no cuentan como visitas. -->
+    <script>if (!/^(www\.)?empirica\.mx$/.test(location.hostname) || navigator.webdriver) window['ga-disable-G-YHSKT7WH3Q'] = true;</script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TSGFFCKV');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo saber si una marca ya está registrada en México?</title>
+    <meta name="description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta name="author" content="Frida Delgado Pujol, Empírica Legal Lab">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="¿Cómo saber si una marca ya está registrada en México?">
+    <meta property="og:description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/">
+    <meta property="og:image" content="https://empirica.mx/assets/images/logo/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Empírica Legal Lab">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="¿Cómo saber si una marca ya está registrada en México?">
+    <meta name="twitter:description" content="Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.">
+    <meta name="twitter:image" content="https://empirica.mx/assets/images/logo/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/logo/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo/apple-touch-icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (botón de WhatsApp) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/css/legal-lab.css">
+    <style>
+        /* Aviso visible solo mientras la guía es borrador: se quita al publicarla. */
+        .lab-borrador { background: #CFA892; color: #131E1A; padding: 10px 64px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; }
+        @media (max-width: 768px) { .lab-borrador { padding: 10px 22px; } }
+    </style>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "LegalService",
+                "@id": "https://empirica.mx/#organization",
+                "name": "Empírica Legal Lab",
+                "url": "https://empirica.mx/",
+                "logo": "https://empirica.mx/assets/images/logo/logo.png",
+                "telephone": "+529982570828",
+                "email": "frida@empirica.mx",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Cancún",
+                    "addressRegion": "Quintana Roo",
+                    "addressCountry": "MX"
+                },
+                "knowsLanguage": [
+                    "es",
+                    "en"
+                ]
+            },
+            {
+                "@type": "Person",
+                "@id": "https://empirica.mx/abogada-frida-delgado-pujol.html#person",
+                "name": "Frida Delgado Pujol",
+                "url": "https://empirica.mx/abogada-frida-delgado-pujol.html",
+                "jobTitle": "Socia titular",
+                "image": "https://empirica.mx/assets/images/team/frida-delgado-pujol.jpg",
+                "worksFor": {
+                    "@id": "https://empirica.mx/#organization"
+                },
+                "hasCredential": [
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "Cédula profesional",
+                        "name": "Cédula profesional 8983719 (México)"
+                    }
+                ]
+            },
+            {
+                "@type": "Article",
+                "@id": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/#article",
+                "headline": "¿Cómo saber si una marca o nombre comercial ya está registrado en México?",
+                "description": "Cómo revisar en el IMPI si una marca o nombre comercial ya está registrado: clases, búsqueda de parecidos, estado del registro y qué hacer si aparece.",
+                "inLanguage": "es-MX",
+                "url": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/",
+                "mainEntityOfPage": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/",
+                "image": "https://empirica.mx/assets/images/logo/og-image.png",
+                "datePublished": "2026-12-12",
+                "dateModified": "2026-12-12",
+                "author": {
+                    "@id": "https://empirica.mx/abogada-frida-delgado-pujol.html#person"
+                },
+                "publisher": {
+                    "@id": "https://empirica.mx/#organization"
+                },
+                "about": [
+                    {
+                        "@type": "Thing",
+                        "name": "Registro de marcas en México"
+                    },
+                    {
+                        "@type": "GovernmentOrganization",
+                        "name": "Instituto Mexicano de la Propiedad Industrial (IMPI)"
+                    }
+                ],
+                "keywords": "cómo saber si una marca está registrada, consulta registro de marca, nombre comercial registrado, buscar marca IMPI, Marcanet, MARCia"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Inicio",
+                        "item": "https://empirica.mx/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Registro de marcas en México",
+                        "item": "https://empirica.mx/landing-registro-marcas-mexico.html"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "¿Mi marca ya está registrada?",
+                        "item": "https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHSKT7WH3Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YHSKT7WH3Q');
+    </script>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSGFFCKV"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+<div class="lab">
+
+  <p class="lab-borrador" role="note">BORRADOR PARA REVISIÓN · NO INDEXABLE · NO ESTÁ ENLAZADA DESDE EL SITIO</p>
+
+  <!-- NAV -->
+  <header class="lab-nav lab-nav-inner" id="navbar" style="display: flex; align-items: center; justify-content: space-between; padding: 20px 64px; border-bottom: 1px solid rgba(207, 168, 146, 0.16);">
+    <a href="/" style="display: flex; align-items: center; gap: 12px;">
+      <img src="/assets/images/logo/marca-rosa.png" alt="Empírica" style="width: 30px; height: auto;">
+      <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.13em; color: #EDE7DD;">EMPÍRICA<span style="color: #CFA892;">_</span>LEGAL<span style="color: #CFA892;">_</span>LAB</span>
+    </a>
+    <div class="lab-nav-links" id="nav-links" style="display: flex; align-items: center; gap: 30px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; color: #8FA096;">
+      <a href="/landing-registro-marcas-mexico.html">MARCAS</a>
+      <a href="/landing-registro-marcas-cancun.html#verificador">VERIFICADOR</a>
+      <a href="/#servicios">SERVICIOS</a>
+      <a href="#contacto">CONTACTO</a>
+      <a class="lab-lang" href="/trademark-registration-mexico.html" hreflang="en" lang="en" aria-label="Trademarks in Mexico, in English"><b>ES</b> / EN</a>
+      <a href="https://wa.me/529982570828?text=Hola%2C%20quiero%20revisar%20si%20mi%20marca%20est%C3%A1%20disponible%20para%20registrarla%20ante%20el%20IMPI." target="_blank" rel="noopener" style="background: #CFA892; color: #131E1A; padding: 11px 20px; font-weight: 700; letter-spacing: 0.06em;">AGENDAR →</a>
+    </div>
+    <button class="lab-nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <main>
+  <div class="lab-hero" style="position: relative; padding: 64px 64px 56px; overflow: hidden;">
+    <img src="/assets/images/logo/marca-rosa.png" alt="" class="lab-watermark" style="position: absolute; right: -80px; top: 40px; width: 520px; opacity: 0.07;">
+    <div class="lab-stack" style="position: relative; gap: 26px;">
+      <nav class="lab-crumbs" aria-label="Ruta de navegación"><ol><li><a href="/">INICIO</a></li><li><a href="/landing-registro-marcas-mexico.html">REGISTRO DE MARCAS</a></li><li aria-current="page">¿YA ESTÁ REGISTRADA?</li></ol></nav>
+      <span class="lab-eyebrow">GUÍA · MARCAS EN MÉXICO</span>
+      <h1 class="lab-title" style="font-size: 54px;">¿Cómo saber si una marca o nombre comercial ya está registrado en México? <span>Paso a paso.</span></h1>
+      <p class="lab-lead">Antes de mandar a hacer el logotipo, el letrero o el dominio, revisa si alguien ya tiene tu nombre ante el IMPI. Buscar el nombre exacto no basta: también cuentan las marcas que se le parecen.</p>
+      <div class="lab-author">
+        <img src="/assets/images/team/frida-delgado-pujol.jpg" alt="Frida Delgado Pujol" width="56" height="56" loading="lazy">
+        <p>Por <a href="/abogada-frida-delgado-pujol.html">Frida Delgado Pujol</a>, abogada con cédula profesional 8983719, socia titular de Empírica Legal Lab, Cancún. Lleva las marcas y la propiedad intelectual del despacho. <b>Revisión jurídica: pendiente.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-sec" style="padding: 24px 64px 88px;">
+    <div class="lab-doc">
+      <article class="lab-article">
+        <h2 id="respuesta-corta">La respuesta corta</h2>
+        <p>Busca el nombre en los sistemas de consulta del IMPI (<strong>Marcanet</strong> y <strong>MARCia</strong>), en la clase de tus productos o servicios y en las clases relacionadas. Pero que tu nombre <strong>no aparezca idéntico no significa que esté libre</strong>: la ley impide registrar signos idénticos o <strong>semejantes en grado de confusión</strong> a una marca registrada y vigente, o a una solicitud presentada antes, para los mismos o similares productos o servicios (Ley Federal de Protección a la Propiedad Industrial, artículo 173, fracción XVIII).</p>
+        <p>Si quieres un primer panorama en dos minutos, usa nuestro <a href="/landing-registro-marcas-cancun.html#verificador">verificador de viabilidad de marca</a>: busca tu nombre y sus parecidos en las clases que elijas y te da un semáforo.</p>
+
+        <h2 id="paso-1">Paso 1. Define qué vas a vender y en qué clase</h2>
+        <p>Las marcas se registran para productos o servicios concretos, agrupados en las <strong>45 clases de la Clasificación de Niza</strong>: de la 1 a la 34 son productos y de la 35 a la 45, servicios. Una misma palabra puede estar registrada por otra persona en una clase y estar disponible en otra.</p>
+        <ul>
+          <li>Un restaurante o una cafetería: clase 43 (servicios de alimentación).</li>
+          <li>El café que vendes empacado: clase 30.</li>
+          <li>Ropa y gorras con tu marca: clase 25.</li>
+          <li>Una tienda en línea: clase 35.</li>
+        </ul>
+        <p>Si no sabes cuál es la tuya, empieza por la del producto o servicio principal y anota las que podrían venir después.</p>
+
+        <h2 id="paso-2">Paso 2. Busca la denominación en el IMPI</h2>
+        <p>El IMPI tiene dos sistemas públicos de consulta de marcas:</p>
+        <ul>
+          <li><strong>Marcanet:</strong> búsqueda por denominación, con resultados por clase y la ficha de cada expediente (titular, estado, productos o servicios que ampara).</li>
+          <li><strong>MARCia:</strong> además de la denominación, permite buscar por imagen. Úsalo si tu marca tiene logotipo o diseño.</li>
+        </ul>
+        <p>Busca primero el nombre exacto y luego sólo la parte distintiva: si tu marca es “Café La Ceiba”, busca también “La Ceiba” y “Ceiba”.</p>
+
+        <h2 id="paso-3">Paso 3. Busca también lo que se parece</h2>
+        <p>El IMPI no compara sólo letra por letra: compara cómo se ve, cómo suena y qué idea transmite. Busca:</p>
+        <ul>
+          <li>Plural y singular, con y sin espacios, con y sin acentos.</li>
+          <li>Lo que suena igual aunque se escriba distinto (“Kasa” y “Casa”, “Xpress” y “Express”).</li>
+          <li>Traducciones: “Sol Azul” y “Blue Sun”.</li>
+          <li>La palabra con prefijos o sufijos comunes (“Mi”, “Pro”, “Mx”, “Plus”).</li>
+        </ul>
+
+        <h2 id="paso-4">Paso 4. Revisa el estado de cada resultado</h2>
+        <p>Que aparezca un expediente no siempre significa que estés bloqueado. Abre la ficha y revisa:</p>
+        <ul>
+          <li><strong>Si es un registro vigente o una solicitud en trámite.</strong> Las dos pueden impedir tu registro: la ley protege también a quien presentó su solicitud antes (artículo 173, fracción XVIII).</li>
+          <li><strong>La vigencia.</strong> El registro dura diez años desde que se otorga y se puede renovar por periodos iguales (artículo 178).</li>
+          <li><strong>La declaración de uso.</strong> El titular debe declarar el uso de su marca en los tres meses siguientes al tercer aniversario del registro; si no lo hace, el registro caduca de pleno derecho (artículo 233).</li>
+          <li><strong>Los productos o servicios que ampara.</strong> Una marca parecida en una clase lejana a la tuya puede no ser un obstáculo; en una clase relacionada, casi siempre lo es.</li>
+        </ul>
+
+        <h2 id="paso-5">Paso 5. Revisa las clases relacionadas</h2>
+        <p>“Similares” no quiere decir “de la misma clase”. El café empacado (clase 30) y la cafetería (clase 43) están en clases distintas, pero el consumidor puede pensar que vienen de la misma empresa. Revisa las clases que tienen que ver con tu negocio, no sólo la tuya.</p>
+
+        <h2 id="nombre-comercial">¿Y el nombre comercial o la razón social?</h2>
+        <p>Son tres cosas distintas, y sólo una te da exclusividad en todo el país:</p>
+        <ul>
+          <li><strong>La razón social</strong> (la de tu acta constitutiva o tu alta en el SAT) identifica a tu empresa ante las autoridades. No es un registro de marca.</li>
+          <li><strong>El dominio de internet</strong> o el usuario en redes sociales tampoco lo son.</li>
+          <li><strong>La marca registrada ante el IMPI</strong> te da el derecho exclusivo de usar el nombre para tus productos o servicios en todo México. La ley permite registrar como marca los nombres comerciales (artículo 172).</li>
+        </ul>
+        <p>Por eso, además del IMPI, busca tu nombre en internet y en redes sociales: si alguien ya lo usa en tu ramo, aunque no lo haya registrado, conviene saberlo antes de invertir.</p>
+
+        <h2 id="no-aparece">Si no aparece nada, ¿ya está libre?</h2>
+        <p>No necesariamente. Los sistemas de consulta del IMPI pueden estar incompletos, desactualizados o fallar, y la búsqueda por parecidos depende de las variantes que se te ocurran. Además, el IMPI hace su propio examen y también niega, entre otros, los nombres técnicos o de uso común de los productos o servicios que se quieren distinguir (artículo 173).</p>
+        <p class="lab-callout">Una búsqueda propia sirve para descartar nombres. Para <b>elegir uno e invertir en él</b>, conviene una búsqueda de anterioridades hecha por un abogado, que interprete los resultados y te diga qué tan sólido es tu nombre.</p>
+
+        <h2 id="si-aparece">Si ya está registrada, ¿qué puedes hacer?</h2>
+        <ul>
+          <li>Ajustar el nombre para que sea distintivo, o elegir otro antes de invertir en él.</li>
+          <li>Revisar si el registro anterior ampara realmente tus productos o servicios.</li>
+          <li>Revisar si el registro anterior está vigente o si su titular dejó de declarar el uso.</li>
+          <li>Si alguien solicita una marca parecida a la tuya, oponerte dentro del mes siguiente a que surta efectos su publicación en la Gaceta de la Propiedad Industrial (artículo 221).</li>
+        </ul>
+        <p>Cada caso depende del expediente concreto: con gusto lo revisamos.</p>
+
+        <h2 id="como-ayudamos">Cómo te ayudamos</h2>
+        <p>Empieza con el <a href="/landing-registro-marcas-cancun.html#verificador">verificador de viabilidad de marca</a>: es gratuito y te da un semáforo en dos minutos. Si sale en amarillo o rojo, o si vas a invertir en el nombre, hacemos la <a href="/landing-registro-marcas-mexico.html#busqueda-de-anterioridades">búsqueda de anterioridades</a>, presentamos tu solicitud ante el IMPI y la defendemos de oposiciones y requerimientos, en todo México.</p>
+        <p><a class="lab-btn lab-btn-primary" href="https://wa.me/529982570828?text=Hola%2C%20quiero%20revisar%20si%20mi%20marca%20est%C3%A1%20disponible%20para%20registrarla%20ante%20el%20IMPI." target="_blank" rel="noopener" style="text-decoration: none;"><i class="fab fa-whatsapp" aria-hidden="true"></i> Revisar mi marca por WhatsApp →</a></p>
+
+        <h2 id="preguntas">Preguntas frecuentes</h2>
+        <h3>¿Puedo usar una marca que no está registrada?</h3>
+        <p>Puedes usarla, pero sin registro no tienes la exclusividad, y si otra persona la registra antes para los mismos productos o servicios, puedes tener problemas para seguir usándola. Por eso conviene registrarla antes de crecer.</p>
+        <h3>¿Registrar mi empresa ante el SAT protege mi nombre?</h3>
+        <p>No. La razón social y el alta en el SAT no son un registro de marca. La exclusividad para usar el nombre con tus productos o servicios viene del registro ante el IMPI.</p>
+        <h3>¿Cuánto dura un registro de marca?</h3>
+        <p>Diez años desde que se otorga, renovables por periodos iguales (artículo 178), siempre que se presente la declaración de uso al tercer año (artículo 233).</p>
+        <h3>¿El verificador sustituye una búsqueda de anterioridades?</h3>
+        <p>No. El verificador da un panorama inicial y orientativo; la búsqueda de anterioridades de un abogado lo confirma y lo interpreta.</p>
+
+        <h2 id="fuentes">Fuentes</h2>
+        <ul class="lab-sources">
+          <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPPI.pdf" target="_blank" rel="noopener">Ley Federal de Protección a la Propiedad Industrial</a>, artículos 172, 173, 178, 221 y 233.</li>
+        </ul>
+
+        <p class="lab-disclaimer">Esta guía es información general sobre la ley mexicana a diciembre de 2026. No es asesoría jurídica para tu caso y leerla no crea una relación abogado-cliente. Cada marca depende de sus productos, sus servicios y los registros existentes.</p>
+      </article>
+
+      <aside class="lab-aside" aria-label="En esta guía">
+        <nav class="lab-toc" aria-label="Contenido">
+          <span class="lab-tag">// EN ESTA GUÍA</span>
+          <ol>
+          <li><a href="#respuesta-corta">La respuesta corta</a></li>
+          <li><a href="#paso-1">Define tu clase</a></li>
+          <li><a href="#paso-2">Busca en el IMPI</a></li>
+          <li><a href="#paso-3">Busca lo que se parece</a></li>
+          <li><a href="#paso-4">Revisa el estado</a></li>
+          <li><a href="#paso-5">Clases relacionadas</a></li>
+          <li><a href="#nombre-comercial">Nombre comercial y razón social</a></li>
+          <li><a href="#no-aparece">Si no aparece nada</a></li>
+          <li><a href="#si-aparece">Si ya está registrada</a></li>
+          <li><a href="#como-ayudamos">Cómo te ayudamos</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#fuentes">Fuentes</a></li>
+          </ol>
+        </nav>
+        <div class="lab-aside-cta">
+          <span class="lab-tag">// VERIFICADOR DE MARCA</span>
+          <b>¿Tu marca está disponible?</b>
+          <p>Busca tu nombre y sus parecidos en el IMPI y recibe un semáforo en dos minutos.</p>
+          <a class="lab-btn lab-btn-primary" href="/landing-registro-marcas-cancun.html#verificador">Usar el verificador →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="lab-sec lab-panel" id="contacto" style="background: #1B2C27; padding: 88px 64px;">
+    <div class="lab-hero-grid">
+      <div class="lab-stack">
+        <span class="lab-tag">// HABLA CON UNA ABOGADA</span>
+        <h2 class="lab-h2">¿Quieres saber si puedes registrar tu marca?</h2>
+        <p class="lab-lead">Cuéntanos el nombre y a qué te dedicas. La consulta de evaluación es sin costo, por videoconferencia, y atendemos en todo México.</p>
+        <div class="lab-ctas" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <a class="lab-btn lab-btn-primary" href="https://wa.me/529982570828?text=Hola%2C%20quiero%20revisar%20si%20mi%20marca%20est%C3%A1%20disponible%20para%20registrarla%20ante%20el%20IMPI." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+          <a class="lab-btn lab-btn-ghost" href="tel:+529982570828">Llamar: +52 998 257 0828</a>
+        </div>
+        <p class="lab-trust"><span aria-hidden="true">★</span> <b class="js-g-rating">4.9</b> en Google · Más de 50 marcas registradas · Desde 2020</p>
+      </div>
+      <form class="lab-form" id="evaluacion" data-contacto aria-labelledby="evaluacion-titulo">
+        <span class="lab-tag">// EVALUACIÓN SIN COSTO</span>
+        <h3 class="lab-form-title" id="evaluacion-titulo">Cuéntanos de tu marca</h3>
+        <p class="lab-form-sub">Una abogada la revisa y te contacta.</p>
+        <label class="lab-field"><span>Nombre</span><input name="nombre" autocomplete="name" maxlength="120" required></label>
+        <div class="lab-field-row">
+          <label class="lab-field"><span>Correo</span><input type="email" name="correo" autocomplete="email" maxlength="160"></label>
+          <label class="lab-field"><span>WhatsApp o teléfono</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40"></label>
+        </div>
+        <label class="lab-field"><span>¿Qué marca quieres registrar?</span><textarea name="mensaje" rows="5" maxlength="3000" required placeholder="Ej.: “Café La Ceiba”, para una cafetería en Mérida y café empacado."></textarea></label>
+        <label class="lab-form-hp" aria-hidden="true">Deja este campo vacío <input name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <label class="lab-check"><input type="checkbox" name="acepta" required> <span>He leído el <a href="/aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+        <button type="submit" class="lab-btn lab-btn-primary">Enviar →</button>
+        <p class="lab-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+  <nav class="lab-svc-links" aria-label="Servicios">
+      <span>// MARCAS</span>
+      <a href="/landing-registro-marcas-mexico.html">REGISTRO DE MARCAS EN MÉXICO</a>
+      <a href="/landing-registro-marcas-cancun.html">REGISTRO DE MARCAS EN CANCÚN</a>
+      <a href="/landing-registro-marcas-cancun.html#verificador">VERIFICADOR DE MARCA</a>
+      <span>// SERVICIOS</span>
+      <a href="/">INICIO</a>
+      <a href="/landing-abogados-cancun.html">ABOGADOS EN CANCÚN</a>
+      <a href="/landing-disputas-inmobiliarias-cancun.html">DISPUTAS INMOBILIARIAS</a>
+      <a href="/landing-amparo-cancun.html">ABOGADO DE AMPARO EN CANCÚN</a>
+      <a href="/landing-representacion-influencers.html">INFLUENCERS Y CREADORES</a>
+      <span>// EQUIPO</span>
+      <a href="/abogada-frida-delgado-pujol.html">FRIDA DELGADO PUJOL</a>
+      <a href="/abogado-jorge-israel-clemente-marie.html">JORGE ISRAEL CLEMENTE MARIE</a>
+  </nav>
+  <div class="lab-footer" style="background: #131E1A; padding: 32px 64px; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; color: #6E8077;">
+    <span>© 2026 EMPÍRICA LEGAL LAB · CANCÚN, Q. ROO</span>
+    <div style="display: flex; gap: 26px;">
+      <a href="mailto:frida@empirica.mx">FRIDA@EMPIRICA.MX</a>
+      <a href="https://instagram.com/empiricalegalab" target="_blank" rel="noopener">@EMPIRICALEGALAB</a>
+      <a href="/aviso-de-privacidad.html">AVISO DE PRIVACIDAD</a><a href="/terminos-y-condiciones.html">TÉRMINOS</a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/529982570828?text=Hola%2C%20quiero%20revisar%20si%20mi%20marca%20est%C3%A1%20disponible%20para%20registrarla%20ante%20el%20IMPI." class="whatsapp-float" target="_blank" rel="noopener"
+     title="Escríbenos por WhatsApp" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+  </a>
+  </footer>
+
+</div>
+
+    <script src="/js/apps-script-urls.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
