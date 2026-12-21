@@ -44,10 +44,14 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome: se carga sin bloquear el primer pintado; el ancho de los íconos queda reservado -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <style>i[class*="fa-"]{display:inline-block;min-width:1em}</style>
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
@@ -248,6 +252,14 @@
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Sí. Llevamos asuntos en el resto de Quintana Roo, como Playa del Carmen, Tulum, Cozumel y Chetumal, y en Yucatán. En otros estados trabajamos mediante corresponsalías."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "¿Dónde está su oficina en Cancún?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nuestra oficina está en Av. La Luna SM 44, Mz. 8, Lt. 7, C.P. 77506, Cancún, Quintana Roo."
                         }
                     }
                 ]
@@ -595,7 +607,7 @@
                         </a>
                     </div>
                     <div class="landing-trust-badge">
-                        <i class="fas fa-star"></i> 4.9 en Google &nbsp;|&nbsp; Socios con más de 10 años de experiencia
+                        <i class="fas fa-star"></i> 4.9 en Google &nbsp;|&nbsp; Socio titular con más de 10 años de experiencia
                     </div>
                 </div>
                 <div class="landing-hero-image">
@@ -811,6 +823,10 @@
                     <summary>¿Atienden fuera de Cancún?</summary>
                     <p>Sí. Llevamos asuntos en el resto de Quintana Roo, como Playa del Carmen, Tulum, Cozumel y Chetumal, y en Yucatán. En otros estados trabajamos mediante corresponsalías.</p>
                 </details>
+                <details class="landing-faq-item">
+                    <summary>¿Dónde está su oficina en Cancún?</summary>
+                    <p>Nuestra oficina está en Av. La Luna SM 44, Mz. 8, Lt. 7, C.P. 77506, Cancún, Quintana Roo. <a href="https://share.google/npREF2PsfLJYBtqW4" target="_blank" rel="noopener">Cómo llegar</a>.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -841,12 +857,15 @@
       <a href="landing-legal-services-cancun.html">LEGAL SERVICES FOR FOREIGNERS</a>
       <a href="landing-edictos-quintana-roo.html">EDICTOS QUINTANA ROO Y YUCATÁN</a>
       <a href="landing-representacion-influencers.html">REPRESENTACIÓN DE INFLUENCERS</a>
+      <span>// GUÍAS</span>
+      <a href="/guias/como-saber-si-una-marca-esta-registrada/">¿MI MARCA YA ESTÁ REGISTRADA?</a>
+      <a href="/guias/como-verificar-si-tu-marca-esta-registrada-en-china/">MARCAS EN CHINA</a>
       <span>// EQUIPO</span>
       <a href="abogado-jorge-israel-clemente-marie.html">JORGE ISRAEL CLEMENTE MARIE</a>
       <a href="abogada-frida-delgado-pujol.html">FRIDA DELGADO PUJOL</a>
     </nav>
     <div class="lab-footer" style="background: #131E1A; padding: 32px 64px; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; color: #6E8077;">
-    <span>© 2026 EMPÍRICA LEGAL LAB · CANCÚN, Q. ROO</span>
+    <span>© 2026 EMPÍRICA LEGAL LAB<br>AV. LA LUNA SM 44, MZ. 8, LT. 7, C.P. 77506, CANCÚN, Q. ROO</span>
     <div style="display: flex; gap: 26px;">
       <a href="mailto:frida@empirica.mx">FRIDA@EMPIRICA.MX</a>
       <a href="https://instagram.com/empiricalegalab" target="_blank" rel="noopener">@EMPIRICALEGALAB</a>
