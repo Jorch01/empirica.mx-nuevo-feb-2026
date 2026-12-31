@@ -2,25 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://empirica.mx/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://empirica.mx/landing-abogados-cancun.html</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://empirica.mx/landing-amparo-cancun.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://empirica.mx/landing-registro-marcas-cancun.html</loc>
-        <lastmod>2026-12-12</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -32,7 +32,7 @@
     </url>
     <url>
         <loc>https://empirica.mx/landing-registro-marcas-mexico.html</loc>
-        <lastmod>2026-12-18</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -43,14 +43,26 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <loc>https://empirica.mx/guias/</loc>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://empirica.mx/guias/como-saber-si-una-marca-esta-registrada/</loc>
+        <lastmod>2026-12-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://empirica.mx/guias/preventa-no-entregada-quintana-roo/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://empirica.mx/guias/como-verificar-si-tu-marca-esta-registrada-en-china/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -62,19 +74,19 @@
     </url>
     <url>
         <loc>https://empirica.mx/landing-legal-services-cancun.html</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://empirica.mx/en.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://empirica.mx/landing-disputas-inmobiliarias-cancun.html</loc>
-        <lastmod>2026-11-14</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -104,7 +116,7 @@
     </url>
     <url>
         <loc>https://empirica.mx/lawyer-frida-delgado-pujol.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -116,7 +128,7 @@
     </url>
     <url>
         <loc>https://empirica.mx/terminos-y-condiciones.html</loc>
-        <lastmod>2026-08-28</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
@@ -128,13 +140,13 @@
     </url>
     <url>
         <loc>https://empirica.mx/en/guides/presale-not-delivered-quintana-roo/</loc>
-        <lastmod>2026-12-12</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://empirica.mx/en/guides/presale-safety-checklist/</loc>
-        <lastmod>2026-12-12</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
