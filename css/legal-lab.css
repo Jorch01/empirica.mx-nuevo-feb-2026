@@ -158,6 +158,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     font-size: 11px; letter-spacing: .12em; color: #CFA892;
 }
 .lab-svc-card:hover .lab-svc-more { color: #EDE7DD; }
+/* Tarjeta con varios destinos: el título la cubre completa y las etiquetas con página propia quedan encima */
+.lab-svc-multi { position: relative; }
+.lab-svc-main, .lab-svc-main:hover { color: #EDE7DD; }
+.lab-svc-main::after { content: ''; position: absolute; inset: 0; }
+.lab-svc-main:focus-visible { outline: none; }
+.lab-svc-main:focus-visible::after { outline: 2px solid #CFA892; outline-offset: 3px; }
+.lab-svc-chip { position: relative; z-index: 1; border: 1px solid rgba(207, 168, 146, .55); color: #CFA892; }
+.lab-svc-chip:hover { color: #EDE7DD; border-color: #EDE7DD; }
 
 /* ── Reseñas de Google ── */
 .lab-rev-all {
@@ -345,6 +353,8 @@ ul.lab-chips { list-style: none; }
 .lab-cred dd { font-size: 15.5px; line-height: 1.55; color: #EDE7DD; }
 .lab-cred dd small { display: block; font-size: 13.5px; color: #8FA096; margin-top: 2px; }
 .lab-note { font-size: 13.5px; line-height: 1.6; color: #8FA096; }
+/* Números de artículo con letra (684-B): que no se partan en dos renglones */
+.lab-nb { white-space: nowrap; }
 
 .lab-portrait { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid rgba(207, 168, 146, .22); background: #1B2C27; }
 .lab-portrait img {
