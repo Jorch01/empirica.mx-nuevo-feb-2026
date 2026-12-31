@@ -13,6 +13,8 @@ Sitio web moderno para **Empírica Legal Lab** — despacho jurídico enfocado e
 ├── trademark-registration-mexico.html # Marcas para empresas extranjeras (inglés, con resumen en chino)
 ├── abogado-*.html, abogada-*.html, lawyer-*.html
 │                                 # Perfiles de los socios, en español y en inglés
+├── guias/, en/guides/            # Guías en español y en inglés, cada una con su índice (guias/index.html, en/guides/index.html)
+├── 404.html                      # Lo que GitHub Pages muestra si la dirección no existe (rutas absolutas, sin indexar)
 ├── css/styles.css                # Estilos (responsive, animaciones)
 ├── css/verificador-marca.css     # Estilos del verificador de marca
 ├── js/verificador-config.js      # Clave pública de Turnstile y URL del Worker (lo único que se edita a mano)

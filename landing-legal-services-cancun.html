@@ -57,39 +57,242 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "LegalService",
-        "@id": "https://empirica.mx/#organization",
-        "founder": [
-            { "@type": "Person", "@id": "https://empirica.mx/abogado-jorge-israel-clemente-marie.html#person", "name": "Jorge Israel Clemente Marie", "url": "https://empirica.mx/abogado-jorge-israel-clemente-marie.html" },
-            { "@type": "Person", "@id": "https://empirica.mx/abogada-frida-delgado-pujol.html#person", "name": "Frida Delgado Pujol", "url": "https://empirica.mx/abogada-frida-delgado-pujol.html" }
-        ],
-        "hasMap": "https://share.google/npREF2PsfLJYBtqW4",
-        "name": "Empírica Legal Lab",
-        "description": "English-speaking bilingual lawyers in Cancún and Riviera Maya. Real estate disputes and fraud, property purchases, criminal defense, family and business law for expats, investors and tourists in Mexico.",
-        "url": "https://empirica.mx/landing-legal-services-cancun.html",
-        "logo": "https://empirica.mx/assets/images/logo/logo.png",
-        "image": "https://empirica.mx/assets/images/logo/og-image.png",
-        "email": "frida@empirica.mx",
-        "telephone": "+529982570828",
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Av. La Luna SM 44, Mz. 8, Lt. 7",
-            "postalCode": "77506",
-            "addressLocality": "Cancún",
-            "addressRegion": "Quintana Roo",
-            "addressCountry": "MX"
-        },
-        "areaServed": {
-            "@type": "State",
-            "name": "Quintana Roo"
-        },
-        "knowsLanguage": ["es", "en"],
-        "hasCredential": {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Professional Certification",
-            "name": "Cambridge International Legal English Certificate (ILEC)"
-        }
+        "@graph": [
+            {
+                "@type": "LegalService",
+                "@id": "https://empirica.mx/#organization",
+                "name": "Empírica Legal Lab",
+                "description": "English-speaking bilingual lawyers in Cancún and Riviera Maya. Real estate disputes and fraud, property purchases, criminal defense, family and business law for expats, investors and tourists in Mexico.",
+                "url": "https://empirica.mx/",
+                "logo": "https://empirica.mx/assets/images/logo/logo.png",
+                "image": "https://empirica.mx/assets/images/logo/og-image.png",
+                "telephone": "+529982570828",
+                "email": "frida@empirica.mx",
+                "priceRange": "$$",
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday"
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Av. La Luna SM 44, Mz. 8, Lt. 7",
+                    "addressLocality": "Cancún",
+                    "addressRegion": "Quintana Roo",
+                    "postalCode": "77506",
+                    "addressCountry": "MX"
+                },
+                "hasMap": "https://share.google/npREF2PsfLJYBtqW4",
+                "sameAs": [
+                    "https://instagram.com/empiricalegalab",
+                    "https://share.google/npREF2PsfLJYBtqW4"
+                ],
+                "areaServed": [
+                    {
+                        "@type": "City",
+                        "name": "Cancún"
+                    },
+                    {
+                        "@type": "State",
+                        "name": "Quintana Roo"
+                    },
+                    {
+                        "@type": "State",
+                        "name": "Yucatán"
+                    }
+                ],
+                "knowsLanguage": [
+                    "es",
+                    "en"
+                ],
+                "hasCredential": {
+                    "@type": "EducationalOccupationalCredential",
+                    "credentialCategory": "Professional Certification",
+                    "name": "Cambridge International Legal English Certificate (ILEC)"
+                },
+                "founder": [
+                    {
+                        "@type": "Person",
+                        "@id": "https://empirica.mx/abogado-jorge-israel-clemente-marie.html#person",
+                        "name": "Jorge Israel Clemente Marie",
+                        "url": "https://empirica.mx/lawyer-jorge-israel-clemente-marie.html"
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://empirica.mx/abogada-frida-delgado-pujol.html#person",
+                        "name": "Frida Delgado Pujol",
+                        "url": "https://empirica.mx/lawyer-frida-delgado-pujol.html"
+                    }
+                ]
+            },
+            {
+                "@type": "Service",
+                "@id": "https://empirica.mx/landing-legal-services-cancun.html#service",
+                "name": "English-speaking lawyers in Cancún for foreigners",
+                "description": "Legal services in English in Cancún and Quintana Roo: real estate, disputes and fraud, litigation and amparo, trademarks, contracts, business formation, family law, labor law and criminal defense.",
+                "serviceType": "Legal services in English in Cancún",
+                "url": "https://empirica.mx/landing-legal-services-cancun.html",
+                "provider": {
+                    "@id": "https://empirica.mx/#organization"
+                },
+                "areaServed": [
+                    {
+                        "@type": "City",
+                        "name": "Cancún"
+                    },
+                    {
+                        "@type": "State",
+                        "name": "Quintana Roo"
+                    },
+                    {
+                        "@type": "State",
+                        "name": "Yucatán"
+                    }
+                ],
+                "availableChannel": {
+                    "@type": "ServiceChannel",
+                    "serviceUrl": "https://empirica.mx/landing-legal-services-cancun.html",
+                    "servicePhone": "+529982570828",
+                    "availableLanguage": [
+                        "en",
+                        "es"
+                    ]
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://empirica.mx/landing-legal-services-cancun.html#webpage",
+                "url": "https://empirica.mx/landing-legal-services-cancun.html",
+                "name": "English-Speaking Lawyer in Cancún, Mexico | Empírica",
+                "inLanguage": "en",
+                "isPartOf": {
+                    "@id": "https://empirica.mx/#website"
+                },
+                "publisher": {
+                    "@id": "https://empirica.mx/#organization"
+                },
+                "about": {
+                    "@id": "https://empirica.mx/landing-legal-services-cancun.html#service"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://empirica.mx/en.html"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Legal services for foreigners",
+                        "item": "https://empirica.mx/landing-legal-services-cancun.html"
+                    }
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://empirica.mx/#website",
+                "url": "https://empirica.mx/",
+                "name": "Empírica Legal Lab",
+                "alternateName": [
+                    "Empírica",
+                    "Empirica Legal Lab"
+                ],
+                "inLanguage": "es",
+                "publisher": {
+                    "@id": "https://empirica.mx/#organization"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://empirica.mx/landing-legal-services-cancun.html#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Can you handle my whole case in English?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. The calls, the explanation of every document and the updates on your case can all be in English."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How much is the first consultation?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nothing: the case evaluation call is free. Then we hold a second call with our work proposal and a written budget, and you decide whether to go ahead."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What kinds of cases do you take in Cancún?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Civil, commercial, family, criminal and labor matters, amparo proceedings, real estate disputes and trademarks. For matters outside Quintana Roo and Yucatán, we work through correspondent counsel."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Who will be in charge of my case?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "A lawyer, not a clerk. Jorge Israel Clemente Marie leads litigation, real estate disputes and amparo; Frida Delgado Pujol leads corporate law, trademarks and intellectual property."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I start if I don't live in Cancún?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. The calls are by video or phone, and we receive your documents digitally. If at some point you need to come in person or sign a power of attorney, we'll let you know in advance."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can you review a case that is already in court?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. We review the court file, the rulings and the deadlines that are running, and we tell you clearly what can be done. If you only want a second opinion on your case, we give you that too."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What should I have ready for the first call?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Your ID and everything you have on the matter: contracts, receipts, messages, deeds, notices or the lawsuit you were served with. If you have been served with something, contact us as soon as possible: the deadlines to respond are usually short."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do you work outside Cancún?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. We take cases in the rest of Quintana Roo, such as Playa del Carmen, Tulum, Cozumel and Chetumal, and in Yucatán. In other states we work through correspondent counsel."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where is your office in Cancún?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Our office is at Av. La Luna SM 44, Mz. 8, Lt. 7, C.P. 77506, Cancún, Quintana Roo, Mexico."
+                        }
+                    }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -232,7 +435,7 @@
             font-size: 1.4rem;
             margin: 0 auto var(--spacing-md);
         }
-        .landing-trust-card h3 {
+        .landing-trust-card h2 {
             font-family: var(--font-serif);
             font-size: 1.2rem;
             color: var(--color-text-dark);
@@ -360,6 +563,23 @@
             margin-top: 2px;
         }
 
+        /* Secciones alternas (cobertura, preguntas frecuentes) */
+        .landing-alt { background: var(--color-green-dark); }
+        #where-we-work .landing-services-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+        .landing-faq { padding: var(--spacing-4xl) 0; }
+        .landing-faq .section-header { text-align: center; margin-bottom: var(--spacing-2xl); }
+        .landing-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--spacing-md); }
+        .landing-faq-item { background: var(--color-green-mid); border: 1px solid var(--color-hairline); border-radius: var(--radius-lg); }
+        .landing-faq-item summary {
+            cursor: pointer; list-style: none; padding: var(--spacing-lg) var(--spacing-xl);
+            font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; color: var(--color-text-dark);
+            display: flex; justify-content: space-between; gap: var(--spacing-md); align-items: center;
+        }
+        .landing-faq-item summary::-webkit-details-marker { display: none; }
+        .landing-faq-item summary::after { content: '+'; color: var(--color-gold); font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+        .landing-faq-item[open] summary::after { content: '−'; }
+        .landing-faq-item p { padding: 0 var(--spacing-xl) var(--spacing-lg); margin: 0; font-size: 0.95rem; color: var(--color-text-mid); line-height: 1.7; }
+
         @media (max-width: 768px) {
             .landing-hero-inner { flex-direction: column; text-align: center; }
             .landing-hero-content { text-align: center; }
@@ -398,6 +618,7 @@
     </button>
   </div>
 
+    <main>
     <!-- ===================== HERO ===================== -->
     <section class="landing-hero">
         <div class="container">
@@ -435,22 +656,22 @@
                     <div class="landing-trust-card-icon">
                         <i class="fas fa-earth-americas"></i>
                     </div>
-                    <h3>Bilingual Team</h3>
+                    <h2>Bilingual Team</h2>
                     <p>Our partners, <a href="lawyer-jorge-israel-clemente-marie.html">Jorge Israel Clemente Marie</a> and <a href="lawyer-frida-delgado-pujol.html">Frida Delgado Pujol</a>, work with you in English, and Jorge holds the Cambridge International Legal English Certificate (ILEC). We handle your case entirely in English.</p>
                 </div>
                 <div class="landing-trust-card">
                     <div class="landing-trust-card-icon">
                         <i class="fas fa-house-chimney"></i>
                     </div>
-                    <h3>Real Estate Experts</h3>
+                    <h2>Real Estate Experts</h2>
                     <p>Fideicomiso trusts, due diligence, title search and property closings for foreign buyers.</p>
                 </div>
                 <div class="landing-trust-card">
                     <div class="landing-trust-card-icon">
                         <i class="fas fa-scale-balanced"></i>
                     </div>
-                    <h3>Full Legal Coverage</h3>
-                    <p>Real estate disputes, criminal defense, family law, business formation and litigation.</p>
+                    <h2>Full Legal Coverage</h2>
+                    <p>Real estate disputes, litigation and amparo, trademarks, criminal defense, family and labor law, and business formation.</p>
                 </div>
             </div>
         </div>
@@ -503,8 +724,61 @@
                     <div class="landing-service-card-icon">
                         <i class="fas fa-file-signature"></i>
                     </div>
-                    <h3>Contracts & Compliance</h3>
+                    <h3>Contracts &amp; Compliance</h3>
                     <p>Lease, NDA, partnership and vendor agreements in English and Spanish.</p>
+                </div>
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Litigation &amp; Amparo</h3>
+                    <p>Civil and commercial lawsuits, debt collection, breached contracts and damages, and amparo proceedings against acts of authority that violate your constitutional rights.</p>
+                </div>
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Labor Law</h3>
+                    <p>Wrongful dismissal, severance and labor claims, for employees and for employers.</p>
+                </div>
+                <a class="landing-service-card" href="trademark-registration-mexico.html">
+                    <div class="landing-service-card-icon">
+                        <i class="fas fa-registered"></i>
+                    </div>
+                    <h3>Trademarks in Mexico</h3>
+                    <p>Trademark registration before IMPI for foreign companies: you can apply in your own name, without a company in Mexico.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== WHERE WE WORK ===================== -->
+    <section class="landing-services landing-alt" id="where-we-work">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Where We Work</span>
+                <h2>Lawyers in Cancún, the Riviera Maya and Yucatán</h2>
+            </div>
+            <div class="landing-services-grid">
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Courts in Cancún</h3>
+                    <p>Civil, family, commercial and criminal courts of the Quintana Roo judiciary in Cancún, and the chambers of the State's Superior Court of Justice.</p>
+                </div>
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Labor courts</h3>
+                    <p>Cases of employees and companies before the labor courts of Quintana Roo, and pre-trial conciliation.</p>
+                </div>
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Federal courts</h3>
+                    <p>Amparo proceedings before the District Courts and the Collegiate Courts of the federal judiciary in Quintana Roo.</p>
+                </div>
+                <div class="landing-service-card">
+                    <div class="landing-service-card-icon"><i class="fas fa-location-dot"></i></div>
+                    <h3>Riviera Maya and Yucatán</h3>
+                    <p>Playa del Carmen, Tulum, Cozumel, Chetumal and the state of Yucatán. In other states, through correspondent counsel.</p>
                 </div>
             </div>
         </div>
@@ -516,6 +790,7 @@
             <div class="section-header">
                 <span class="section-tag">Google Reviews</span>
                 <h2>What Our Clients Say on <span class="text-gold">Google</span></h2>
+                <p>They appear as our clients wrote them on Google; most are in Spanish.</p>
             </div>
             <div class="landing-testimonials-grid" data-g-reviews="landing-testimonial">
                 <div class="landing-testimonial-card">
@@ -552,6 +827,54 @@
         </div>
     </section>
 
+    <!-- ===================== FAQ ===================== -->
+    <section class="landing-faq landing-alt" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Frequently Asked Questions</span>
+                <h2>Before Your First Call</h2>
+            </div>
+            <div class="landing-faq-list">
+                <details class="landing-faq-item">
+                    <summary>Can you handle my whole case in English?</summary>
+                    <p>Yes. The calls, the explanation of every document and the updates on your case can all be in English.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>How much is the first consultation?</summary>
+                    <p>Nothing: the case evaluation call is free. Then we hold a second call with our work proposal and a written budget, and you decide whether to go ahead.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>What kinds of cases do you take in Cancún?</summary>
+                    <p>Civil, commercial, family, criminal and labor matters, amparo proceedings, real estate disputes and trademarks. For matters outside Quintana Roo and Yucatán, we work through correspondent counsel.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Who will be in charge of my case?</summary>
+                    <p>A lawyer, not a clerk. <a href="lawyer-jorge-israel-clemente-marie.html">Jorge Israel Clemente Marie</a> leads litigation, real estate disputes and amparo; <a href="lawyer-frida-delgado-pujol.html">Frida Delgado Pujol</a> leads corporate law, trademarks and intellectual property.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Can I start if I don't live in Cancún?</summary>
+                    <p>Yes. The calls are by video or phone, and we receive your documents digitally. If at some point you need to come in person or sign a power of attorney, we'll let you know in advance.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Can you review a case that is already in court?</summary>
+                    <p>Yes. We review the court file, the rulings and the deadlines that are running, and we tell you clearly what can be done. If you only want a second opinion on your case, we give you that too.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>What should I have ready for the first call?</summary>
+                    <p>Your ID and everything you have on the matter: contracts, receipts, messages, deeds, notices or the lawsuit you were served with. If you have been served with something, contact us as soon as possible: the deadlines to respond are usually short.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Do you work outside Cancún?</summary>
+                    <p>Yes. We take cases in the rest of Quintana Roo, such as Playa del Carmen, Tulum, Cozumel and Chetumal, and in Yucatán. In other states we work through correspondent counsel.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Where is your office in Cancún?</summary>
+                    <p>Our office is at Av. La Luna SM 44, Mz. 8, Lt. 7, C.P. 77506, Cancún, Quintana Roo, Mexico. <a href="https://share.google/npREF2PsfLJYBtqW4" target="_blank" rel="noopener">Get directions</a>.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- ===================== CTA ===================== -->
     <section class="landing-cta">
         <div class="container">
@@ -564,7 +887,6 @@
         </div>
     </section>
 
-    <!-- ===================== FOOTER ===================== -->
   <!-- GUÍA DE COMPRA -->
   <a class="lab-band" href="en/guides/buying-property-as-a-foreigner-quintana-roo/">
     <span class="lab-band-text">
@@ -575,17 +897,22 @@
     <span class="lab-band-go">READ THE GUIDE →</span>
   </a>
 
-    <nav class="lab-svc-links" aria-label="Servicios">
-      <span>// SERVICIOS</span>
-      <a href="/">INICIO</a>
-      <a href="en.html">HOME (EN)</a>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <nav class="lab-svc-links" aria-label="Services">
+      <span>// SERVICES</span>
+      <a href="en.html">HOME</a>
       <a href="landing-real-estate-disputes-cancun.html">REAL ESTATE DISPUTES</a>
-      <a href="en/guides/">LEGAL GUIDES (EN)</a>
-      <a href="landing-abogados-cancun.html">ABOGADOS EN CANCÚN</a>
-      <a href="landing-registro-marcas-mexico.html">REGISTRO DE MARCAS</a>
-      <a href="trademark-registration-mexico.html">TRADEMARKS FOR FOREIGN COMPANIES</a>
-      <a href="landing-edictos-quintana-roo.html">EDICTOS QUINTANA ROO Y YUCATÁN</a>
-      <a href="landing-representacion-influencers.html">REPRESENTACIÓN DE INFLUENCERS</a>
+      <a href="trademark-registration-mexico.html">TRADEMARKS IN MEXICO</a>
+      <a href="landing-abogados-cancun.html" hreflang="es">LITIGATION (ES)</a>
+      <a href="landing-edictos-quintana-roo.html" hreflang="es">LEGAL NOTICES (ES)</a>
+      <a href="landing-representacion-influencers.html" hreflang="es">INFLUENCERS (ES)</a>
+      <span>// GUIDES</span>
+      <a href="en/guides/">LEGAL GUIDES</a>
+      <a href="en/guides/buying-property-as-a-foreigner-quintana-roo/">BUYING PROPERTY</a>
+      <a href="en/guides/presale-not-delivered-quintana-roo/">PRESALE NOT DELIVERED</a>
+      <a href="en/guides/presale-safety-checklist/">PRESALE CHECKLIST</a>
       <span>// TEAM</span>
       <a href="lawyer-jorge-israel-clemente-marie.html">JORGE ISRAEL CLEMENTE MARIE</a>
       <a href="lawyer-frida-delgado-pujol.html">FRIDA DELGADO PUJOL</a>
@@ -595,7 +922,7 @@
     <div style="display: flex; gap: 26px;">
       <a href="mailto:frida@empirica.mx">FRIDA@EMPIRICA.MX</a>
       <a href="https://instagram.com/empiricalegalab" target="_blank" rel="noopener">@EMPIRICALEGALAB</a>
-      <a href="aviso-de-privacidad.html">AVISO DE PRIVACIDAD</a><a href="terminos-y-condiciones.html">TÉRMINOS</a>
+      <a href="aviso-de-privacidad.html" hreflang="es">PRIVACY NOTICE</a><a href="terminos-y-condiciones.html" hreflang="es">TERMS</a>
     </div>
   </div>
 
