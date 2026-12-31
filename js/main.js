@@ -957,6 +957,12 @@
         var grid = document.getElementById('g-featured');
         var landingGrids = document.querySelectorAll('[data-g-reviews]');
         var featured = (grid || landingGrids.length) ? pickFeatured(reviews, FEATURED_COUNT, readerLang()) : [];
+        // Páginas de una materia (data-tema="divorcio"): la primera es una reseña que hable de ella, si la hay
+        var tema = grid && grid.getAttribute('data-tema');
+        var delTema = tema && reviews.filter(function (r) { return r.rating >= 4 && reviewText(r).toLowerCase().indexOf(tema) !== -1; })[0];
+        if (delTema && featured.length) {
+            featured = [delTema].concat(featured.filter(function (r) { return reviewId(r) !== reviewId(delTema); })).slice(0, featured.length);
+        }
 
         // Landings con la sección "Opiniones en Google": el HTML trae opiniones de respaldo
         // y aquí se reemplazan por las elegidas. data-g-reviews = prefijo de las clases CSS.
@@ -1173,8 +1179,8 @@
             lab_team_h2: 'Behind every matter there is a lawyer, not a clerk.',
             lab_role_1: 'MANAGING PARTNER',
             lab_role_2: 'MANAGING PARTNER',
-            lab_area_1: 'Strategic litigation, labor law, real estate disputes and amparo',
-            lab_area_2: 'Corporate law, trademarks, intellectual property and creators',
+            lab_area_1: 'Strategic litigation, real estate disputes, amparo, labor and family law',
+            lab_area_2: 'Corporate law, trademarks, intellectual property, creators and family law',
             lab_deg_1: 'LL.M. IN AMPARO',
             lab_deg_2: 'LL.M. IN AMPARO',
             lab_ced_1: 'LAW DEGREE LICENSE 08799163',
