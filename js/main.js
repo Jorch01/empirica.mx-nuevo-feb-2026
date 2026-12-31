@@ -1173,7 +1173,7 @@
             lab_team_h2: 'Behind every matter there is a lawyer, not a clerk.',
             lab_role_1: 'MANAGING PARTNER',
             lab_role_2: 'MANAGING PARTNER',
-            lab_area_1: 'Strategic litigation, real estate disputes and amparo',
+            lab_area_1: 'Strategic litigation, labor law, real estate disputes and amparo',
             lab_area_2: 'Corporate law, trademarks, intellectual property and creators',
             lab_deg_1: 'LL.M. IN AMPARO',
             lab_deg_2: 'LL.M. IN AMPARO',
